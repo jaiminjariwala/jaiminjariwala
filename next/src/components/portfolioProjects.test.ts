@@ -139,7 +139,7 @@ test("Projects stamps tilt right without changing the other stamp rotations", ()
   );
 });
 
-test("project galleries preserve mobile framing and avoid automatic video playback", () => {
+test("project galleries preserve framing and restrict desktop autoplay to HomeView", () => {
   const source = readFileSync(
     new URL("./PortfolioV2Projects.tsx", import.meta.url),
     "utf8",
@@ -153,7 +153,15 @@ test("project galleries preserve mobile framing and avoid automatic video playba
     "utf8",
   );
   assert.ok(includesSource(player, 'playsInline preload="metadata"'));
-  assert.ok(!includesSource(player, "autoPlay"));
+  const homeview = portfolioProjects.find(project => project.id === "apple-homeview-simulator")!;
+  assert.equal(homeview.media[0].autoPlay, true);
+  assert.equal(homeview.media[0].controls, false);
+  for (const project of portfolioProjects.filter(project => project !== homeview)) {
+    for (const media of project.media) {
+      assert.notEqual(media.autoPlay, true);
+      assert.notEqual(media.controls, false);
+    }
+  }
   assert.ok(!includesSource(player, " controls playsInline"));
   assert.ok(includesSource(source, "key={item.src}"));
   assert.ok(includesSource(source, "aria-pressed={i===index}"));

@@ -2272,3 +2272,6 @@
   }
 }
 
+.projectMediaFrame:has([data-controls-free]) {
+  padding-bottom: 0;
+}
