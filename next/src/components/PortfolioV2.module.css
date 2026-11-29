@@ -1293,7 +1293,7 @@
   -webkit-text-stroke: 0.05625rem currentColor;
 }
 .introPage h1,
-.article h1.sectionHeading {
+.article :is(h1, h2).sectionHeading {
   letter-spacing: 0.008em;
 }
 .introPage .introExplore h2 {
@@ -1526,11 +1526,11 @@
   height: 100%;
   pointer-events: none;
 }
-.article h1.sectionHeading,
+.article :is(h1, h2).sectionHeading,
 .article .projectEntry h2 {
   font-size: 2.4375rem;
 }
-.article h1.sectionHeading {
+.article :is(h1, h2).sectionHeading {
   line-height: 1.12;
 }
 .article .projectEntry {
@@ -1852,7 +1852,7 @@
     margin-top: 2.875rem;
     padding-top: 2.375rem;
   }
-  .article h1.sectionHeading,
+  .article :is(h1, h2).sectionHeading,
   .article .projectEntry h2 {
     font-size: 1.9375rem;
   }
@@ -1989,7 +1989,7 @@
 .phoneSite .introPage h1 {
   font-size: 2rem;
 }
-.phoneSite .phoneSection h1.sectionHeading {
+.phoneSite .phoneSection :is(h1, h2).sectionHeading {
   font-size: 1.9375rem;
 }
 .phoneSite .phoneSection p {
@@ -2227,4 +2227,16 @@
 }
 .projectMediaFrame:has(.projectVideoPlayer) {
   padding-bottom: 0.5rem;
+}
+
+.article h2.sectionHeading {
+  font-family: "V2 James Hand", cursive;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-feature-settings: "ss01" 1, "calt" 0;
+  -webkit-text-stroke: 0.025rem currentColor;
+  margin: 0;
+}
+.article header.otherExperienceHeader {
+  margin-top: 2.75rem;
 }

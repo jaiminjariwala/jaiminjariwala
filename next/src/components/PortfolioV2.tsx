@@ -192,8 +192,7 @@ function PortfolioContent({
           <p className={styles.introText}>
             <span>
               Hello, I am a frontend software engineer. I like building
-              interfaces that people enjoy using. I’m also interested in AR/VR
-              development. At present, I’m building a Mac app in Swift that
+              interfaces that people enjoy using. At present, I’m building a Mac app in Swift that
               lets designers and developers preview interactive prototypes on
               a 3D model of{" "}
               <a

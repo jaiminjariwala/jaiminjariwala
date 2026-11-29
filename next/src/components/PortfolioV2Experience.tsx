@@ -72,7 +72,17 @@ export default function PortfolioV2Experience({
         <h1 className={styles.sectionHeading}>Experience</h1>
       </header>
       <div className={`${styles.experience} ${styles.roleList}`}>
-        {experienceRoles.map((entry) => (
+        {experienceRoles.filter((entry) => entry.slug !== "george-washington-university").map((entry) => (
+          <ExperienceRow key={entry.slug} entry={entry}>
+            <strong id={`role-${entry.slug}`}>{entry.company}</strong>
+          </ExperienceRow>
+        ))}
+      </div>
+      <header className={styles.otherExperienceHeader}>
+        <h2 className={styles.sectionHeading}>Other Relevant Experience</h2>
+      </header>
+      <div className={`${styles.experience} ${styles.roleList}`}>
+        {experienceRoles.filter((entry) => entry.slug === "george-washington-university").map((entry) => (
           <ExperienceRow key={entry.slug} entry={entry}>
             <strong id={`role-${entry.slug}`}>{entry.company}</strong>
           </ExperienceRow>
