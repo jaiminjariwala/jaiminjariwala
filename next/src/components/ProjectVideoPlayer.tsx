@@ -11,6 +11,7 @@ export default function ProjectVideoPlayer({item,title}:{item:ProjectMedia;title
   const [controlsVisible,setControlsVisible]=useState(true);
   const hideTimer=useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const pointerHeld=useRef(false);
+  const fallbackAttempted=useRef(false);
   const showControls=()=>{
     clearTimeout(hideTimer.current);
     setControlsVisible(true);
@@ -76,20 +77,24 @@ export default function ProjectVideoPlayer({item,title}:{item:ProjectMedia;title
     onPointerDown={()=>{pointerHeld.current=true;showControls();}}
     onPointerUp={()=>{pointerHeld.current=false;showControls();}}
     onPointerCancel={hideControls}>
-    <video ref={video} src={item.src} poster={item.poster} playsInline preload="metadata" aria-label={`${title}: ${item.label}`} onClick={togglePlay}
+    <video ref={video} poster={item.poster} playsInline preload="metadata" aria-label={`${title}: ${item.label}`} onClick={togglePlay}
       onPlay={()=>{setPlaying(true);showControls();}} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)}
       onTimeUpdate={event=>setTime(event.currentTarget.currentTime)}
       onDurationChange={event=>{const value=event.currentTarget.duration;setDuration(Number.isFinite(value)&&value>0?value:0);}}
       onLoadedMetadata={()=>setError('')}
       onError={event=>{
         const element=event.currentTarget;
-        if(item.fallbackSrc && !element.currentSrc.endsWith(item.fallbackSrc)){
+        if(item.fallbackSrc && !fallbackAttempted.current && element.currentSrc !== new URL(item.fallbackSrc, window.location.href).href){
+          fallbackAttempted.current=true;
           element.src=item.fallbackSrc;
           element.load();
           return;
         }
         setError('This video could not load. Please try again.');
-      }}/>
+      }}>
+      <source src={item.src} type={item.mimeType}/>
+      {item.fallbackSrc && <source src={item.fallbackSrc} type="video/mp4"/>}
+    </video>
 
     <div className={styles.projectVideoControls} role="group" aria-label={`${title} video controls`}>
       <button type="button" onClick={togglePlay} aria-label={`${playing?'Pause':'Play'} ${title}: ${item.label}`}>
