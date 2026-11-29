@@ -41,6 +41,7 @@ export const portfolioProjects: PortfolioProject[] = [
         type: "video",
         src: "https://res.cloudinary.com/deodbdaxc/video/upload/homeview-demo-safari-full-resolution_wm4nyy.mp4",
         mimeType: "video/mp4",
+        poster: "/media/apple-homeview-simulator/homeview-poster.png",
         label: "Bedroom 1, Bedroom 2, and Bathroom 1 lighting demo",
         aspect: "1240 / 1636",
       },
