@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { portfolioProjects } from "./portfolioProjects.ts";
 import { projectFramePath, videoPosition, videoTime } from "./projectMedia.ts";
 
-test("all projects use existing local media with real source links", () => {
+test("all projects use existing local media or the approved Cloudinary video", () => {
   assert.deepEqual(
     portfolioProjects.map((p) => p.id),
     [
@@ -21,11 +21,16 @@ test("all projects use existing local media with real source links", () => {
       assert.equal(new URL(link.href).protocol, "https:");
     for (const item of project.media) {
       assert.ok(item.label);
-      assert.ok(item.src.startsWith("/"));
-      assert.ok(
-        existsSync(new URL(`../../public${item.src}`, import.meta.url)),
-        item.src,
-      );
+      if (item.src.startsWith("https://")) {
+        assert.equal(project.id, "apple-homeview-simulator");
+        assert.equal(item.type, "video");
+        assert.equal(item.src, "https://res.cloudinary.com/deodbdaxc/video/upload/homeview-demo-safari-full-resolution_wm4nyy.mp4");
+        assert.equal(item.fallbackSrc, undefined);
+        assert.equal(item.mimeType, "video/mp4");
+      } else {
+        assert.ok(item.src.startsWith("/"));
+        assert.ok(existsSync(new URL(`../../public${item.src}`, import.meta.url)), item.src);
+      }
       if (item.poster)
         assert.ok(
           existsSync(new URL(`../../public${item.poster}`, import.meta.url)),

@@ -39,9 +39,8 @@ export const portfolioProjects: PortfolioProject[] = [
     media: [
       {
         type: "video",
-        src: "/media/apple-homeview-simulator/homeview-demo-rgb-lossless.webm?v=srgb-match",
-        fallbackSrc: "/media/apple-homeview-simulator/homeview-demo-srgb-fallback.mp4?v=srgb-match",
-        mimeType: 'video/webm; codecs="vp09.01.40.08"',
+        src: "https://res.cloudinary.com/deodbdaxc/video/upload/homeview-demo-safari-full-resolution_wm4nyy.mp4",
+        mimeType: "video/mp4",
         label: "Bedroom 1, Bedroom 2, and Bathroom 1 lighting demo",
         aspect: "1240 / 1636",
       },
