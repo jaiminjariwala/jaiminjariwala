@@ -583,6 +583,22 @@ export default function PortfolioV2({
     };
   }, [collection, phone]);
   useEffect(() => {
+    if (phone || collection || resumeOpen) return;
+    const viewport = contentViewport.current;
+    const root = paper.current?.closest<HTMLElement>(`.${styles.site}`);
+    if (!viewport || !root) return;
+    const scrollFromMargins = (event: WheelEvent) => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || document.fullscreenElement) return;
+      if (viewport.contains(event.target as Node) || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      if (viewport.scrollHeight <= viewport.clientHeight) return;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientHeight : 1;
+      event.preventDefault();
+      viewport.scrollBy({ top: event.deltaY * unit, behavior: "instant" });
+    };
+    root.addEventListener("wheel", scrollFromMargins, { passive: false });
+    return () => root.removeEventListener("wheel", scrollFromMargins);
+  }, [phone, collection, resumeOpen]);
+  useEffect(() => {
     if (!collection) heading.current?.focus({ preventScroll: true });
   }, [page, collection]);
 
