@@ -79,7 +79,7 @@ export default function PortfolioV2Experience({
         ))}
       </div>
       <header className={styles.otherExperienceHeader}>
-        <h2 className={styles.sectionHeading}>Other Relevant Experience</h2>
+        <h2 className={`${styles.sectionHeading} ${styles.otherExperienceTitle}`}>On-Campus Experience</h2>
       </header>
       <div className={`${styles.experience} ${styles.roleList}`}>
         {experienceRoles.filter((entry) => entry.slug === "george-washington-university").map((entry) => (

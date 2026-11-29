@@ -2237,7 +2237,38 @@
   -webkit-text-stroke: 0.025rem currentColor;
   margin: 0;
 }
-.article header.otherExperienceHeader {
-  margin-top: 3.75rem;
-  margin-bottom: 2.125rem;
+.experience:has(+ .otherExperienceHeader) {
+  margin-bottom: 0;
 }
+.experience:has(+ .otherExperienceHeader) > div:last-child {
+  padding-bottom: 0;
+}
+.article header.otherExperienceHeader {
+  position: relative;
+  margin-top: 5.75rem;
+  margin-bottom: 0.125rem;
+}
+.article header.otherExperienceHeader::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2.875rem;
+  border-top: 0.0625rem solid #e8e8e8;
+  transform: translateY(-50%);
+}
+.article h2.otherExperienceTitle {
+  font-size: 1.6875rem;
+  line-height: 1.2;
+  -webkit-text-stroke: 0.0125rem currentColor;
+}
+.phoneSite .phoneSection header.otherExperienceHeader {
+  margin-bottom: 0.125rem;
+}
+@media (max-width: 760px) {
+  .article h2.otherExperienceTitle,
+  .phoneSite .phoneSection h2.otherExperienceTitle {
+    font-size: 1.375rem;
+  }
+}
+
