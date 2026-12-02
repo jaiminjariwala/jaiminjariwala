@@ -5,8 +5,9 @@ Canonical public site: https://jaiminjariwala.netlify.app/
 ## Implemented
 
 - Home search title: `Jaimin Jariwala`. Preferred description: `Software Engineer, prev intern @amazon, cs @gw`. Google can select different snippets for individual queries.
-- The tab icon is the borderless curl silhouette on a transparent background. `src/app/icon.svg` uses black in light mode and white in dark mode through `prefers-color-scheme`. The head declares this adaptive SVG after the raster fallbacks; do not add a competing `src/app/icon.png`. Transparent black raster fallbacks are `/favicon.ico` (16, 32, 48, and 64 px), `/favicon-192.png` (192 px), and `/apple-touch-icon.png` (180 px).
-- Keep these icon URLs stable and crawlable. After publishing a branding change, use Search Console URL Inspection to request a home-page recrawl; search-result icons and snippets do not update immediately with a deployment.
+- The tab icon is a transparent, borderless curl silhouette. `/favicon-curls.svg` adapts to the browser theme; explicit `/favicon-curls-light.png` (black) and `/favicon-curls-dark.png` (white) variants use media queries. These new URLs replace previously cached stamp icons. Legacy raster files remain available for direct favicon requests.
+- After publishing branding changes, use Search Console URL Inspection to request a home-page recrawl; search-result icons and snippets may update later.
+
 - Distinct server-rendered titles, descriptions, canonical URLs, and social metadata.
 - Factual Person, WebSite, and ProfilePage JSON-LD connecting Jaimin Jariwala, Jaimin Mukesh Jariwala, and the handle jaiminjariwala to the existing GitHub/LinkedIn profiles.
 - Crawlable section links with real Projects, Experience, Education, Travel, and city URLs. Ordinary clicks retain the paper animation; opening links in a new tab loads the corresponding section directly.

@@ -77,8 +77,8 @@ async function main() {
         "Software Engineer, prev intern @amazon, cs @gw",
       );
       assert.ok(
-        html.includes('href="/favicon-192.png"'),
-        "raster favicon declared in server-rendered head",
+        html.includes('href="/favicon-curls-light.png"') && html.includes('href="/favicon-curls-dark.png"') && html.includes('href="/favicon-curls.svg"'),
+        "theme-specific favicons declared in server-rendered head",
       );
       assert.ok(graphs.some((graph) => graph["@type"] === "ProfilePage"));
       const identity = graphs.find((graph) => graph["@graph"]);
