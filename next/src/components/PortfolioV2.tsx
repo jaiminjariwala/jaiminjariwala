@@ -59,7 +59,7 @@ const education: [string, string, string, string, string | null, string][] = [
     "Master's in Computer Science",
     "Aug 2025 – May 2027",
     "GPA: 3.83 / 4.00",
-    "35% tuition scholarship",
+    "35% tuition scholarship (~ $15,000/yr)",
     "Washington D.C.",
   ],
   [
