@@ -191,25 +191,11 @@ function PortfolioContent({
           </header>
           <p className={styles.introText}>
             <span>
-              Hello, I am a frontend software engineer. I like building
-              interfaces that people enjoy using. At present, I’m building a Mac app in Swift that
-              lets designers and developers preview interactive prototypes on
-              a 3D model of{" "}
-              <a
-                className={styles.inlineLink}
-                href="https://github.com/jaiminjariwala/apple-homeview-simulator"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Apple’s HomeView
-              </a>
-              . Xcode doesn’t offer a dedicated HomeView simulator.
-            </span>
-          </p>
-          <p className={styles.introText}>
-            <span>
-              I also like learning how systems work behind the interface. I
-              study system design and use Go to build backend projects.
+              Hello, I am a Software Engineer. I like building interfaces that
+              people enjoy using. I use TypeScript for web and Swift for iOS
+              development. I also like learning how systems work behind the
+              interface. I study system design and use Go to build backend
+              projects. Lastly, I love solving problems.
             </span>
           </p>
         </>
