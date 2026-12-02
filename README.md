@@ -45,8 +45,8 @@
 <!-- commit-activity:start -->
 <br />
 <div align="center">
-  <a href="profile/assets/most-used-languages.svg?v=36b068b0bf35#gh-light-mode-only"><img src="profile/assets/most-used-languages.svg?v=36b068b0bf35#gh-light-mode-only" width="560" alt="Languages by lines of code in owned public repositories, excluding dependencies and generated files" /></a>
-  <a href="profile/assets/most-used-languages-dark.svg?v=e14346ea2aff#gh-dark-mode-only"><img src="profile/assets/most-used-languages-dark.svg?v=e14346ea2aff#gh-dark-mode-only" width="560" alt="Languages by lines of code in owned public repositories, excluding dependencies and generated files" /></a>
+  <a href="profile/assets/most-used-languages.svg?v=c0e368d39c03#gh-light-mode-only"><img src="profile/assets/most-used-languages.svg?v=c0e368d39c03#gh-light-mode-only" width="560" alt="Languages by lines of code in owned public repositories, excluding dependencies and generated files" /></a>
+  <a href="profile/assets/most-used-languages-dark.svg?v=2e024f079625#gh-dark-mode-only"><img src="profile/assets/most-used-languages-dark.svg?v=2e024f079625#gh-dark-mode-only" width="560" alt="Languages by lines of code in owned public repositories, excluding dependencies and generated files" /></a>
 </div>
 <!-- commit-activity:end -->
 
