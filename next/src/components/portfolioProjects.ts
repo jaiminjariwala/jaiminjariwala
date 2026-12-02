@@ -140,7 +140,7 @@ export const portfolioProjects: PortfolioProject[] = [
     links: [
       {
         label: "GitHub",
-        href: "https://github.com/jaiminjariwala/NEXT-JS/tree/main/component-library",
+        href: "https://github.com/jaiminjariwala/open-source-component-library",
       },
       {
         label: "Live site",
