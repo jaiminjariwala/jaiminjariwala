@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { portfolioProjects } from "./portfolioProjects.ts";
 import { projectFramePath, videoPosition, videoTime } from "./projectMedia.ts";
 
-test("all projects use existing local media or the approved Cloudinary video", () => {
+test("all projects use existing local media or the approved Cloudinary videos", () => {
   assert.deepEqual(
     portfolioProjects.map((p) => p.id),
     [
@@ -22,16 +22,19 @@ test("all projects use existing local media or the approved Cloudinary video", (
     for (const item of project.media) {
       assert.ok(item.label);
       if (item.src.startsWith("https://")) {
-        assert.equal(project.id, "apple-homeview-simulator");
+        assert.ok(["apple-homeview-simulator", "component-library"].includes(project.id));
         assert.equal(item.type, "video");
-        assert.equal(item.src, "https://res.cloudinary.com/deodbdaxc/video/upload/homeview-demo-safari-full-resolution_wm4nyy.mp4");
+        assert.equal(new URL(item.src).origin, "https://res.cloudinary.com");
+        assert.ok(item.src.startsWith("https://res.cloudinary.com/deodbdaxc/video/upload/"));
         assert.equal(item.fallbackSrc, undefined);
         assert.equal(item.mimeType, "video/mp4");
       } else {
         assert.ok(item.src.startsWith("/"));
         assert.ok(existsSync(new URL(`../../public${item.src}`, import.meta.url)), item.src);
       }
-      if (item.poster)
+      if (item.poster?.startsWith("https://")) {
+        assert.equal(new URL(item.poster).origin, "https://res.cloudinary.com");
+      } else if (item.poster)
         assert.ok(
           existsSync(new URL(`../../public${item.poster}`, import.meta.url)),
         );
@@ -139,7 +142,7 @@ test("Projects stamps tilt right without changing the other stamp rotations", ()
   );
 });
 
-test("project galleries preserve framing and restrict desktop autoplay to HomeView", () => {
+test("project galleries preserve framing and autoplay the HomeView and component demos", () => {
   const source = readFileSync(
     new URL("./PortfolioV2Projects.tsx", import.meta.url),
     "utf8",
@@ -156,7 +159,16 @@ test("project galleries preserve framing and restrict desktop autoplay to HomeVi
   const homeview = portfolioProjects.find(project => project.id === "apple-homeview-simulator")!;
   assert.equal(homeview.media[0].autoPlay, true);
   assert.equal(homeview.media[0].controls, false);
-  for (const project of portfolioProjects.filter(project => project !== homeview)) {
+  const library = portfolioProjects.find(project => project.id === "component-library")!;
+  assert.deepEqual(library.media.map(item => item.label), ["Contact Me (Mail) Card", "Folding Letters", "Figma Canvas", "Glass Folder"]);
+  for (const media of library.media) {
+    assert.equal(media.type, "video");
+    assert.equal(media.autoPlay, true);
+    assert.equal(media.controls, false);
+    assert.ok(media.poster);
+    assert.equal(media.aspect, "2680 / 1784");
+  }
+  for (const project of portfolioProjects.filter(project => project !== homeview && project.id !== "component-library")) {
     for (const media of project.media) {
       assert.notEqual(media.autoPlay, true);
       assert.notEqual(media.controls, false);
