@@ -10,9 +10,9 @@ test("all projects use existing local media or the approved Cloudinary videos", 
     portfolioProjects.map((p) => p.id),
     [
       "apple-homeview-simulator",
+      "component-library",
       "sharded-raft-kv",
       "codex-lite",
-      "component-library",
     ],
   );
   for (const project of portfolioProjects) {
@@ -168,11 +168,11 @@ test("project galleries preserve framing and autoplay the HomeView and component
     assert.ok(media.poster);
     assert.ok(["2680 / 1784", "2632 / 1820", "2704 / 1828"].includes(media.aspect!));
   }
-  for (const project of portfolioProjects.filter(project => project !== homeview && project.id !== "component-library")) {
-    for (const media of project.media) {
-      assert.notEqual(media.autoPlay, true);
-      assert.notEqual(media.controls, false);
-    }
+  assert.equal(library.additionalDate, "Nov 2026 – Dec 2026");
+  const codex = portfolioProjects.find(project => project.id === "codex-lite")!;
+  for (const media of codex.media.filter(media => media.type === "video")) {
+    assert.equal(media.autoPlay, true);
+    assert.equal(media.controls, false);
   }
   assert.ok(!includesSource(player, " controls playsInline"));
   assert.ok(includesSource(source, "key={item.src}"));

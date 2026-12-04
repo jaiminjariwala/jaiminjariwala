@@ -146,7 +146,10 @@ export default function PortfolioV2Projects() {
           >
             <div className={styles.projectHeadingRow}>
               <h2 id={`project-${project.id}`}>{project.title}</h2>
-              {project.date && <time className={styles.projectDate}>{project.date}</time>}
+              {project.date && <div className={styles.projectDate}>
+                <time>{project.date}</time>
+                {project.additionalDate && <time>{project.additionalDate}</time>}
+              </div>}
             </div>
             <p>{project.description}</p>
             <div className={styles.projectLinks}>

@@ -1557,11 +1557,18 @@
   margin-bottom: 1.625rem;
 }
 .projectDate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.4;
   /* Optically center Inter against the handwritten title's letter bodies. */
   transform: translateY(-0.18em);
   color: #858585;
   font-size: 1.175rem;
   white-space: nowrap;
+}
+.projectHeadingRow:has(time + time) {
+  align-items: flex-start;
 }
 @media (max-width: 760px) {
   .projectHeadingRow {
