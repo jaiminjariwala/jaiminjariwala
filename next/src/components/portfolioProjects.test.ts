@@ -160,13 +160,13 @@ test("project galleries preserve framing and autoplay the HomeView and component
   assert.equal(homeview.media[0].autoPlay, true);
   assert.equal(homeview.media[0].controls, false);
   const library = portfolioProjects.find(project => project.id === "component-library")!;
-  assert.deepEqual(library.media.map(item => item.label), ["Contact Me (Mail) Card", "Folding Letters", "Figma Canvas", "Glass Folder"]);
+  assert.deepEqual(library.media.map(item => item.label), ["Contact Me (Mail) Card", "Folding Letters", "Figma Canvas", "Glass Folder", "Create & publish", "Fork, customize & bookmark", "Version history: restore & delete", "Browse, search & reuse"]);
   for (const media of library.media) {
     assert.equal(media.type, "video");
     assert.equal(media.autoPlay, true);
     assert.equal(media.controls, false);
     assert.ok(media.poster);
-    assert.equal(media.aspect, "2680 / 1784");
+    assert.ok(["2680 / 1784", "2632 / 1820", "2704 / 1828"].includes(media.aspect!));
   }
   for (const project of portfolioProjects.filter(project => project !== homeview && project.id !== "component-library")) {
     for (const media of project.media) {
