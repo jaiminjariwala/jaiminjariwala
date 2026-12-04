@@ -54,8 +54,8 @@ export function pageMetadata(
       description,
       images: [
         {
-          url: absoluteUrl("/opengraph-image"),
-          width: 1200,
+          url: absoluteUrl("/opengraph-image.png"),
+          width: 1000,
           height: 630,
           alt: HOME_TITLE,
         },
@@ -65,7 +65,7 @@ export function pageMetadata(
       card: "summary_large_image",
       title: displayTitle,
       description,
-      images: [absoluteUrl("/opengraph-image")],
+      images: [absoluteUrl("/opengraph-image.png")],
     },
   } satisfies Metadata;
 }

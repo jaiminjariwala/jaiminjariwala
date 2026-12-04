@@ -134,17 +134,17 @@ async function main() {
   assert.equal((xml.match(/<loc>/g) || []).length, pages.length);
   for (const [path] of pages)
     assert.ok(xml.includes(`<loc>${new URL(path, SITE_URL).href}</loc>`));
-  const image = await fetch(`${base}/opengraph-image`),
+  const image = await fetch(`${base}/opengraph-image.png`),
     png = Buffer.from(await image.arrayBuffer());
   assert.equal(image.status, 200);
   assert.ok(image.headers.get("content-type")?.includes("image/png"));
-  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(16), 1000);
   assert.equal(png.readUInt32BE(20), 630);
   const missing = await fetch(`${base}/gallery/not-a-real-folder`);
   assert.equal(missing.status, 404);
   assert.ok((await missing.text()).includes('content="noindex"'));
   console.log(
-    "PASS robots.txt, sitemap.xml, 1200x630 share image, genuine 404/noindex",
+    "PASS robots.txt, sitemap.xml, 1000x630 share image, genuine 404/noindex",
   );
 }
 

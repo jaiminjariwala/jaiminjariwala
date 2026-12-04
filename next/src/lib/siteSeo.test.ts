@@ -61,7 +61,7 @@ test("each landing page has a distinct title, description, canonical, and share 
     assert.equal(metadata.openGraph.url, metadata.alternates.canonical);
     assert.ok(metadata.alternates.canonical.startsWith(`${SITE_URL}/`));
     assert.equal(metadata.twitter.card, "summary_large_image");
-    assert.equal(metadata.openGraph.images[0].width, 1200);
+    assert.equal(metadata.openGraph.images[0].width, 1000);
     assert.ok(!("keywords" in metadata), "do not use keyword stuffing");
   }
   assert.equal(descriptions.size, 4);
