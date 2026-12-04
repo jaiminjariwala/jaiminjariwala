@@ -23,7 +23,7 @@ export const metadata:Metadata = {
   title:{default:HOME_TITLE,template:`%s | ${SITE_NAME}`},
   description:SITE_DESCRIPTION,
   applicationName:SITE_NAME,
-  icons:{icon:[{url:'/favicon-curls-light.png',sizes:'192x192',type:'image/png',media:'(prefers-color-scheme: light)'},{url:'/favicon-curls-dark.png',sizes:'192x192',type:'image/png',media:'(prefers-color-scheme: dark)'},{url:'/favicon-curls.svg',sizes:'any',type:'image/svg+xml'}],apple:{url:'/apple-touch-icon.png?v=2',sizes:'180x180',type:'image/png'}},
+  icons:{icon:[{url:'/favicon-192.png',sizes:'192x192',type:'image/png'},{url:'/favicon-curls-light.png',sizes:'192x192',type:'image/png',media:'(prefers-color-scheme: light)'},{url:'/favicon-curls-dark.png',sizes:'192x192',type:'image/png',media:'(prefers-color-scheme: dark)'},{url:'/favicon-curls.svg',sizes:'any',type:'image/svg+xml'}],apple:{url:'/apple-touch-icon.png?v=2',sizes:'180x180',type:'image/png'}},
   authors:[{name:SITE_NAME,url:SITE_URL}],
   creator:SITE_NAME,
   robots:isDeployPreview()?{index:false,follow:false}:{index:true,follow:true,googleBot:{index:true,follow:true,'max-image-preview':'large','max-snippet':-1,'max-video-preview':-1}},
