@@ -7,7 +7,8 @@ function languages(totals,theme='light'){
  let entries=Object.entries(totals).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]);
  const total=entries.reduce((s,[,n])=>s+n,0);
  if(entries.length>10) entries=[...entries.slice(0,9),['Other',entries.slice(9).reduce((s,[,n])=>s+n,0)]];
- const colors={TypeScript:'#3178c6',JavaScript:'#f1e05a',Python:'#3572a5',Go:'#00add8',HTML:'#e34c26',CSS:'#563d7c','Jupyter Notebook':'#da5b0b',Shell:'#89e051',Java:'#b07219',Rust:'#dea584',Other:'#8c959f'};
+ // Explicit colors keep similar blue language defaults visually distinct.
+ const colors={TypeScript:'#2563eb',Go:'#06b6d4',CSS:'#7c3aed',JavaScript:'#eab308',Python:'#3572a5',Swift:'#f97316',HTML:'#dc2626',SQL:'#16a34a','C++':'#996633','Jupyter Notebook':'#d946ef',Shell:'#84cc16',Java:'#b45309',Rust:'#a16207',Other:'#8c959f'};
  const palette=['#267f99','#8250df','#15803d','#c026d3','#bc4c00'];
  const height=170+Math.ceil(entries.length/2)*36;
  let x=30;
