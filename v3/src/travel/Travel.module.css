@@ -1,0 +1,165 @@
+/* V3 sized its travel artwork in rem against a 12.8px desktop root. */
+@media (min-width: 761px) {
+  :global(html):has(.gallery) { font-size: 12.8px }
+}
+.gallery {
+  --margin: clamp(1.375rem, 5vw, 3rem);
+}
+.gallery a:focus-visible { outline: 2px solid #2c65d0; outline-offset: 4px }
+
+.folderGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 104px);
+  justify-content: space-between;
+  margin-top: 40px;
+}
+.folderCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.folderVisual { zoom: .7; flex: none }
+.folderCard .folderTitle {
+  margin: 10px 0 0;
+  white-space: nowrap;
+}
+.folderCard .folderCount {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  .folderVisual { zoom: .56 }
+}
+@media (max-width: 539px) {
+  .folderGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 36px;
+  }
+}
+
+.openAlbum { margin-top: 24px }
+.galleryBack {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+.galleryBack:is(:hover, :focus-visible) { color: var(--ink) }
+.galleryBack svg { width: 16px; height: 16px }
+.openAlbum header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin: 0 0 20px;
+}
+.sectionHeading { color: inherit; font-weight: 500 }
+.galleryDate { color: var(--muted); font-variant-numeric: tabular-nums }
+
+/* Let the prints span the page while keeping the album header aligned with the title. */
+.photoGrid {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.75rem;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding: 1.5625rem 2rem 2.1875rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.photoPrint {
+  position: relative;
+  display: block;
+  flex: 0 0 13.75rem;
+  width: 13.75rem;
+  aspect-ratio: 4/5;
+  padding: 1.375rem 1.375rem 1.6875rem;
+  background: none;
+  transform: rotate(-2deg);
+  transition: transform 0.2s;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  filter: blur(var(--entrance-blur, 0rem))
+    drop-shadow(0 0.0625rem 0.0625rem #00000018)
+    drop-shadow(0 0.1875rem 0.3125rem #0000000d);
+}
+.photoRim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: visible;
+}
+.photoPrint:nth-of-type(even) {
+  transform: rotate(2deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .photoPrint:hover {
+    transform: rotate(0) translateY(-0.1875rem);
+  }
+}
+.photoPrint img {
+  position: absolute;
+  left: 1.375rem;
+  top: 1.375rem;
+  display: block;
+  width: calc(100% - 2.75rem);
+  height: calc(100% - 3.0625rem);
+  object-fit: cover;
+}
+@media (max-width: 760px) {
+  .photoPrint {
+    flex-basis: 11.25rem;
+    width: 11.25rem;
+    padding: 1.1875rem 1.1875rem 1.5rem;
+  }
+  .photoPrint img {
+    left: 1.1875rem;
+    top: 1.1875rem;
+    width: calc(100% - 2.375rem);
+    height: calc(100% - 2.6875rem);
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  .photoPrint {
+    filter: none;
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photoPrint {
+    transition: none;
+  }
+}
+@media (max-width: 760px) {
+  .photoGrid {
+    width: calc(100vw - 2 * var(--margin));
+    margin-inline: calc(50% - 50vw + var(--margin));
+    gap: 1.125rem;
+    padding: 1rem 0.75rem 1.5rem;
+  }
+}
+.photoGrid { scrollbar-width: none }
+.photoGrid,
+.photoGrid a {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.photoGrid[data-dragging="true"],
+.photoGrid[data-dragging="true"] a {
+  cursor: grabbing;
+}
+.photoGrid:focus-visible {
+  outline: 0.125rem solid #2c65d0;
+  outline-offset: -0.25rem;
+}
