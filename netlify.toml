@@ -1,5 +1,5 @@
 [build]
-  base = "next"
+  base = "v3"
   command = "npm run build"
   publish = ".next"
 
