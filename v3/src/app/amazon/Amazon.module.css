@@ -30,11 +30,6 @@
 .story section h2 + p { margin-top: 32px }
 .story p.question { text-wrap: balance }
 .story blockquote { position: relative; margin: .65em 0 16px 1.35em }
-.story mark {
-  color: inherit;
-  background: url("../[slug]/marker-short.svg") left center / 100% 100% no-repeat;
-  padding: 3px 1px;
-}
 .note {
   composes: handwriting from "../Handwriting.module.css";
   display: none;

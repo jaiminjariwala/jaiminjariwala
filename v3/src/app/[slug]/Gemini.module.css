@@ -71,12 +71,6 @@
 @media (prefers-contrast: more) {
   .overview h2 + p, .intro h2.parentHeading { color: #555 }
 }
-.story mark {
-  color: inherit;
-  padding: 3px 3px 4px 1px;
-  background: url("./marker.svg") left center / 100% 100% no-repeat;
-}
-.rule mark { background-image: url("./marker-short.svg") }
 .story .rule { position: relative; margin-top: 24px }
 .sun, .diagramSketch, .note { position: absolute; left: calc(100% + 42px) }
 .sun { top: 14px; width: 76px }

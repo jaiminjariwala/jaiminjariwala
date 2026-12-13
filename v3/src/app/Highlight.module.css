@@ -1,0 +1,15 @@
+.mark {
+  color: inherit;
+  padding: 1px;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+  background:
+    linear-gradient(var(--paper), var(--paper)) right center / 0% 100% no-repeat,
+    url("./[slug]/marker.svg") left center / 100% 100% no-repeat;
+}
+
+/* Start unpainted before hydration, so the completed stroke never flashes first. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .mark { transition: background-size var(--draw-time, 750ms) ease-in-out 160ms }
+  .pending { background-size: 100% 100%, 100% 100% }
+}
