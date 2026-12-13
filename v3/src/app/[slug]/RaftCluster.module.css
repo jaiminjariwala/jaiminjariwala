@@ -1,0 +1,89 @@
+.demo {
+  margin-top: 24px;
+  background: white;
+  border: 1px solid #0001;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.map { text-align: center; padding: 22px 6% 18px }
+.map svg {
+  display: block;
+  margin: auto;
+  stroke: #374151;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  fill: none;
+}
+.map text { font-size: 12px; fill: #525b69; stroke: none; text-anchor: middle }
+.map svg:first-of-type text { text-anchor: start }
+.map svg:first-of-type { overflow: visible }
+.route { stroke: #1969ba; stroke-width: 1.8 }
+.request, .controller, .name {
+  composes: handwriting from "../Handwriting.module.css";
+  color: #172c44;
+}
+.request, .controller {
+  border: 1px solid #384656;
+  border-radius: 9px;
+  padding: 6px;
+  width: 48%;
+  margin: auto;
+}
+.controller { background: #b3dcff }
+.shards { display: grid; grid-template-columns: 1fr 1fr; gap: 5% }
+.shards > div {
+  background: #f6faff;
+  border: 1px solid #bfcfdc;
+  border-radius: 10px;
+  padding: 12px 5%;
+}
+.shards > div + div { background: #e4f3ff; border-color: #4282b7 }
+.pair { margin: 4px 0 10px; font: 12px/18px monospace }
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 8px;
+  background: white;
+  border: 1px solid #172c441a;
+  border-radius: 6px;
+  margin-top: 5px;
+}
+.row[data-role="Leader"] { background: #b3dcff; font-weight: 520 }
+.row[data-role="Offline"] { color: #626873; background: #f5f6f7 }
+.row[data-role="Offline"] span:first-child { text-decoration: line-through }
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 4%;
+  border-top: 1px solid #0001;
+  color: #656970;
+}
+.controls span { margin-right: auto }
+.controls button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 7px;
+  background: #eef2f6;
+  padding: 6px 12px;
+  color: #212832;
+}
+.controls button:first-of-type { background: #1b2636; color: white }
+.controls button:disabled { opacity: .55; cursor: default }
+.controls button:enabled:hover { background: #1767bd; color: white }
+.demo figcaption { color: #505866; min-height: 4.3em; padding: 0 4% 12px }
+@media (max-width: 500px) {
+  .map { padding-inline: 3% }
+  .map text { font-size: 16px }
+  .map svg:first-of-type text { font-size: 11px }
+  .shards { gap: 3% }
+  .row, .controls { font-size: 12px }
+  .row { padding: 5px 3px }
+  .controls button { padding-inline: 7px }
+  .demo figcaption { min-height: 6em }
+}
+@media (max-width: 365px) {
+  .row { flex-direction: column }
+  .controls { flex-wrap: wrap }
+}
