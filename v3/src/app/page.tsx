@@ -48,7 +48,7 @@ const groups: { label: string; entries: Entry[] }[] = [
       { name: "Email", detail: "jaiminjariwala5@icloud.com", href: "mailto:jaiminjariwala5@icloud.com" },
       { name: "Résumé", detail: "PDF", href: "/JAIMIN_RESUME.pdf" },
       { name: "Travel", detail: "my photo albums", href: "/travel" },
-      { name: "Previous website", href: "https://jaiminjariwala.netlify.app/" },
+      { name: "Previous website", href: "https://jaiminjariwala-v2.vercel.app/" },
     ],
   },
 ];
