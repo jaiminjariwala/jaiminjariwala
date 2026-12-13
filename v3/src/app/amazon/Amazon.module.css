@@ -1,0 +1,100 @@
+.story { padding-bottom: 54px }
+.story section { margin-top: 52px; scroll-margin-top: 110px }
+.story h2, .story dt { font-weight: var(--weight-medium) }
+.story p + h3 { margin-top: 24px }
+.question {
+  composes: parentHeading from "../ParentHeading.module.css";
+  margin-top: 24px;
+}
+.story h3 {
+  margin: 0;
+  font: inherit;
+  font-weight: var(--weight-medium);
+  color: var(--ink);
+}
+.story h3 + dl { margin-top: 6px }
+.story strong { font-weight: 600 }
+.story h2 {
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.story h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #00000010;
+}
+.story section p { margin-top: 16px }
+.story section h2 + p { margin-top: 32px }
+.story p.question { text-wrap: balance }
+.story blockquote { position: relative; margin: .65em 0 16px 1.35em }
+.story mark {
+  color: inherit;
+  background: url("../[slug]/marker-short.svg") left center / 100% 100% no-repeat;
+  padding: 3px 1px;
+}
+.note {
+  composes: handwriting from "../Handwriting.module.css";
+  display: none;
+}
+@media (min-width: 1050px) {
+  .note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: absolute;
+    left: calc(100% + 6px);
+    top: 50%;
+    transform: translateY(-50%) rotate(2deg);
+  }
+  .note svg { width: 16px; flex: none; fill: none; stroke: currentColor; stroke-linecap: round }
+}
+.story dl {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 22px;
+  margin: 22px 0;
+  font-size: 13px;
+  line-height: 19px;
+}
+.story dt, .story dd { margin: 0; padding: 10px 0; position: relative }
+.story dt:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 100cqw;
+  height: 1px;
+  background: #0001;
+}
+.story dd { color: #626262 }
+.results strong { color: var(--ink) }
+.arrow {
+  width: 19px;
+  margin: 0 8px;
+  vertical-align: -.1em;
+  fill: none;
+  stroke: #868686;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.story figcaption { color: #707070 }
+@media (max-width: 480px) {
+  .story dl { grid-template-columns: 1fr }
+  .story dt { padding-bottom: 2px }
+  .story dd { padding-top: 0 }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .closing[data-reveal="waiting"] { opacity: 0 }
+  .closing[data-reveal="playing"] span {
+    animation: revealWord 350ms ease backwards;
+  }
+}
+@keyframes revealWord {
+  from { opacity: 0; filter: blur(3px) }
+  to { opacity: 1; filter: none }
+}
