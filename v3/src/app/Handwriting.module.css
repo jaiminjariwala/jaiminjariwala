@@ -1,0 +1,13 @@
+@font-face {
+  font-family: "V2 James Hand";
+  src: url("../travel/james-hand.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+.handwriting {
+  font: 400 19px/1.15 "V2 James Hand", cursive;
+  letter-spacing: .1px;
+  white-space: nowrap;
+  color: #343435;
+}

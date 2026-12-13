@@ -1,0 +1,38 @@
+.parentHeading {
+  display: block;
+  position: relative;
+  color: #bdbdbd;
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
+  margin-bottom: .65em;
+}
+.parentHeading + h3 { line-height: 1.5 }
+.curve, .bend {
+  position: absolute;
+  fill: none;
+  stroke: #e5e5e5;
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.curve {
+  right: calc(100% + .32em);
+  top: .75em;
+  height: 2.15em;
+}
+.bend {
+  display: none;
+  left: .12em;
+  top: calc(100% + .3em);
+  height: 1.1em;
+}
+p.parentHeading .curve { display: none }
+p.parentHeading .bend { display: block }
+@media (max-width: 640px) {
+  .parentHeading + h3, .parentHeading + p { padding-left: 1.35em }
+  .curve { display: none }
+  .bend { display: block }
+}
+@media (prefers-contrast: more) {
+  .parentHeading { color: #666 }
+}
