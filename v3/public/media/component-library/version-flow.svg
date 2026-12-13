@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 516" width="1100" height="1032" font-family="Arial,sans-serif" text-anchor="middle" font-size="14" fill="#1e2631" role="img" aria-labelledby="title">
+  <title id="title">Save creates a new version. Restore checks the owner and makes an existing version current without adding a copy.</title>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#838b98"/></marker>
+  </defs>
+  <rect width="550" height="516" fill="white"/>
+  <g stroke="#838b98" stroke-width="1.2" marker-end="url(#tip)" fill="none">
+    <path d="M275 63V78Q275 86 267 86H147Q139 86 139 94V110"/>
+    <path d="M275 63V78Q275 86 283 86H403Q411 86 411 94V110"/>
+    <path d="M139 149V184"/><path d="M411 149V184"/>
+    <path d="M139 227V264"/><path d="M411 227V264"/>
+    <path d="M139 306V343"/><path d="M411 306V343"/>
+    <path d="M139 394V414Q139 424 149 424H266Q275 424 275 434V450"/>
+    <path d="M411 394V414Q411 424 401 424H284Q275 424 275 434V450"/>
+  </g>
+  <g stroke="#0002" fill="#b3dcff">
+    <rect x="179" y="23" width="192" height="40" rx="9"/>
+    <rect x="29" y="111" width="220" height="38" rx="9"/>
+    <rect x="301" y="111" width="220" height="38" rx="9"/>
+    <rect x="29" y="185" width="220" height="42" rx="9"/>
+    <rect x="301" y="185" width="220" height="42" rx="9"/>
+    <rect x="29" y="265" width="220" height="41" rx="9"/>
+    <rect x="301" y="265" width="220" height="41" rx="9"/>
+    <rect x="29" y="344" width="220" height="50" rx="9"/>
+    <rect x="301" y="344" width="220" height="50" rx="9"/>
+    <rect x="152" y="451" width="246" height="42" rx="9"/>
+  </g>
+  <text x="275" y="48">Component owner</text>
+  <text x="139" y="135">Save edits</text>
+  <text x="411" y="135">Restore a version</text>
+  <text x="139" y="211">Write the component</text>
+  <text x="411" y="211">Check version ownership</text>
+  <text x="139" y="290">Run the snapshot trigger</text>
+  <text x="411" y="290">Restore without a snapshot</text>
+  <text x="139" y="366">Create the next version</text>
+  <text x="411" y="366">Reuse the selected version</text>
+  <g font-size="12" fill="#556780">
+    <text x="139" y="383">Mark it current</text>
+    <text x="411" y="383">Mark it current</text>
+  </g>
+  <text x="275" y="477">Show the current component</text>
+</svg>
