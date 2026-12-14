@@ -144,6 +144,10 @@
   scrollbar-width: none;
 }
 .rail::-webkit-scrollbar { display: none }
+@media (max-width: 760px) {
+  .rail { touch-action: pan-x pinch-zoom; user-select: none; -webkit-user-select: none }
+  .rail[data-dragging] { scroll-snap-type: none }
+}
 .slide {
   flex: 0 0 100%;
   min-width: 0;

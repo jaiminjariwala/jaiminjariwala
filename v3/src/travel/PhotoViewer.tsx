@@ -52,10 +52,102 @@ export function PhotoViewer({ tile, onClose }: {
     let hidden = tile;
     const animations: Animation[] = [];
     const stop = () => animations.splice(0).forEach(animation => animation.cancel());
+    function closeViewer() {
+      // The dialog's close event arrives after paint. Restore the tile before
+      // removing the overlay so there's no frame with both photos hidden.
+      hidden.removeAttribute("data-viewing");
+      viewer.close();
+      stop();
+    }
+    const mobile = matchMedia("(max-width: 760px)");
+    const pageIndex = () => Math.max(0, Math.min(tiles.length - 1, Math.round(strip.scrollLeft / strip.clientWidth)));
+    let pull: { id: number; x: number; y: number; start: number; frame?: HTMLElement; distance: number } | undefined;
+
+    function clearPull() {
+      if (!pull) return;
+      if (pull.frame) pull.frame.style.transform = "";
+      viewer.style.backgroundColor = "";
+      button.style.opacity = "";
+      pull = undefined;
+    }
+
+    function begin(event: PointerEvent) {
+      if (!event.isPrimary) {
+        settle(false);
+        return;
+      }
+      if (closing || !mobile.matches || event.button !== 0 ||
+          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      // A phone-sized preview can still send mouse events.
+      if (event.pointerType === "mouse") strip.setPointerCapture(event.pointerId);
+      pull = { id: event.pointerId, x: event.clientX, y: event.clientY, start: event.timeStamp, distance: 0 };
+    }
+
+    function track(event: PointerEvent) {
+      if (!pull || event.pointerId !== pull.id) return;
+      const dx = event.clientX - pull.x;
+      const dy = event.clientY - pull.y;
+      if (!pull.frame) {
+        if (Math.hypot(dx, dy) < 4) return;
+        if (dy <= Math.abs(dx) || strip.hasAttribute("data-dragging")) return clearPull();
+        const page = pageIndex();
+        const frame = strip.children[page].firstElementChild as HTMLElement | null;
+        if (!frame) return clearPull();
+        pull.frame = frame;
+        strip.scrollLeft = page * strip.clientWidth;
+        stop();
+        // Reveal the current tile's surroundings, even after paging sideways.
+        hidden.removeAttribute("data-viewing");
+        hidden = tiles[page];
+        hidden.scrollIntoView({ block: "nearest", behavior: "instant" });
+        hidden.setAttribute("data-viewing", "");
+      }
+      // Once the pull owns the drag, don't also start horizontal mouse paging.
+      if (event.pointerType === "mouse") event.stopPropagation();
+      pull.distance = Math.max(0, dy);
+      if (reduced.matches) return;
+      const progress = Math.min(1, pull.distance / (viewer.clientHeight * .45));
+      // Shrink from pickup, then taper off as the pull gets longer.
+      const shrink = .42 * pull.distance / (pull.distance + viewer.clientHeight * .34);
+      const x = dx * Math.min(1, pull.distance / 40) + pull.frame.offsetWidth * shrink / 2;
+      const y = pull.distance + pull.frame.offsetHeight * shrink / 2;
+      pull.frame.style.transform = `translate(${x}px, ${y}px) scale(${1 - shrink})`;
+      viewer.style.backgroundColor = `color-mix(in srgb, var(--paper) ${100 - progress * 45}%, transparent)`;
+      button.style.opacity = String(Math.max(0, 1 - pull.distance / 50));
+    }
+
+    function settle(close: boolean) {
+      if (!pull?.frame) return clearPull();
+      const { frame } = pull;
+      const transform = frame.style.transform;
+      const backgroundColor = viewer.style.backgroundColor;
+      const opacity = button.style.opacity;
+      clearPull();
+      if (close) closing = true;
+      if (reduced.matches || !transform) {
+        if (close) closeViewer();
+        return;
+      }
+      // Measure the untransformed frame, then animate directly from the finger's last position.
+      const target = close ? tileFrame(hidden, frame) : { transform: "none", clipPath: "inset(0px)" };
+      const timing = { duration: close ? 230 : 190, easing: "cubic-bezier(.22,.7,.2,1)", fill: "both" } as const;
+      const move = frame.animate([{ transform, clipPath: "inset(0px)" }, target], timing);
+      animations.push(move,
+        viewer.animate([{ backgroundColor }, { backgroundColor: close ? "transparent" : "var(--paper)" }], timing),
+        button.animate([{ opacity }, { opacity: close ? 0 : 1 }], timing),
+      );
+      move.onfinish = close ? closeViewer : stop;
+    }
+
+    function release(event: PointerEvent) {
+      if (!pull || event.pointerId !== pull.id) return;
+      const flick = pull.distance > 36 && pull.distance / Math.max(1, event.timeStamp - pull.start) > .65;
+      settle(event.type === "pointerup" && (pull.distance > Math.min(110, viewer.clientHeight * .14) || flick));
+    }
 
     function transition(closing: boolean) {
       stop();
-      const page = Math.max(0, Math.min(tiles.length - 1, Math.round(strip.scrollLeft / strip.clientWidth)));
+      const page = pageIndex();
       const active = tiles[page];
       const frame = strip.children[page].firstElementChild as HTMLElement;
       if (closing) {
@@ -66,7 +158,7 @@ export function PhotoViewer({ tile, onClose }: {
       }
       active.setAttribute("data-viewing", "");
       if (!frame || reduced.matches || !frame.offsetWidth || !active.naturalWidth) {
-        if (closing) viewer.close();
+        if (closing) closeViewer();
         return;
       }
       const rect = active.getBoundingClientRect();
@@ -95,28 +187,35 @@ export function PhotoViewer({ tile, onClose }: {
         viewer.animate([{ backgroundColor: "transparent" }, { backgroundColor: "var(--paper)" }], timing),
         button.animate([{ opacity: 0 }, { opacity: 0, offset: .55 }, { opacity: 1 }], timing),
       );
-      move.onfinish = () => {
-        stop();
-        if (closing) viewer.close();
-      };
+      move.onfinish = closing ? closeViewer : stop;
     }
     let closing = false;
     dismiss.current = () => {
       if (closing) return;
+      clearPull();
       closing = true;
       transition(true);
     };
     transition(false);
     function resize() {
-      stop();
-      if (closing) viewer.close();
+      clearPull();
+      if (closing) closeViewer();
+      else stop();
     }
     window.addEventListener("resize", resize);
+    strip.addEventListener("pointerdown", begin);
+    strip.addEventListener("pointermove", track);
+    strip.addEventListener("pointerup", release);
+    strip.addEventListener("pointercancel", release);
+    strip.addEventListener("lostpointercapture", release);
     return () => {
+      strip.removeEventListener("pointerdown", begin);
+      strip.removeEventListener("pointermove", track);
+      strip.removeEventListener("pointerup", release);
+      strip.removeEventListener("pointercancel", release);
+      strip.removeEventListener("lostpointercapture", release);
       window.removeEventListener("resize", resize);
-      stop();
-      hidden.removeAttribute("data-viewing");
-      viewer.close();
+      closeViewer();
     };
   }, [tile, tiles]);
 
