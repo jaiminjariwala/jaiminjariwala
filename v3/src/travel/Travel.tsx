@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Photo, PhotoSection } from "@/galleryData";
+import { PhotoViewer } from "./PhotoViewer";
 import { GlassFolder } from "./GlassFolder";
 import {
   folders,
@@ -15,6 +16,30 @@ import { photoFramePath } from "./photoFrame";
 import styles from "./Travel.module.css";
 import usePhotoEntrance from "./usePhotoEntrance";
 import useHorizontalDrag from "./useHorizontalDrag";
+
+function Compass() {
+  const rim = useId();
+  return (
+    <svg className={styles.compass} viewBox="0 0 48 48" aria-hidden="true">
+      <linearGradient id={rim} x2="30%" y2="100%">
+        <stop stopColor="#adb4bc" />
+        <stop offset=".4" stopColor="#eef2f5" />
+        <stop offset="1" stopColor="#636975" />
+      </linearGradient>
+      <circle cx="24" cy="24" r="23" fill={`url(#${rim})`} />
+      <circle cx="24" cy="24" r="20" fill="#fafafa" stroke="#9ca2a9" />
+      {Array.from({ length: 40 }, (_, i) => (
+        <path key={i} transform={`rotate(${i * 9} 24 24)`} stroke="#68727e"
+          d={i % 5 ? "M24 5v2" : "M24 5v5"} />
+      ))}
+      <g className={styles.needle}>
+        <path fill="#ed3235" d="M24 6 28 24H20Z" />
+        <path fill="#525962" d="M24 42 28 24H20Z" />
+        <circle cx="24" cy="24" r="2.4" fill="white" stroke="#92979d" />
+      </g>
+    </svg>
+  );
+}
 
 function PhotoPrint({
   photo,
@@ -54,13 +79,22 @@ function PhotoPrint({
 function PhotoStrip({ section }: { section: PhotoSection }) {
   const frameId = useId();
   const drag = useHorizontalDrag();
+  const [tile, setTile] = useState<HTMLImageElement | null>(null);
   return (
     <div
       className={styles.photoGrid}
       tabIndex={0}
       role="region"
-      aria-label={`${section.title} photographs, drag or scroll horizontally`}
+      aria-label={`${section.title} photographs`}
       {...drag}
+      onClick={event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+            event.shiftKey || event.altKey || !matchMedia("(max-width: 760px)").matches) return;
+        const image = (event.target as Element).closest("a")?.querySelector("img");
+        if (!image) return;
+        event.preventDefault();
+        setTile(image);
+      }}
     >
       <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
         <defs>
@@ -68,6 +102,7 @@ function PhotoStrip({ section }: { section: PhotoSection }) {
             strokeWidth="0.7" vectorEffect="non-scaling-stroke" />
         </defs>
       </svg>
+      {tile && <PhotoViewer tile={tile} onClose={() => setTile(null)} />}
       {section.photos.map((photo, index) => (
         <PhotoPrint
           key={`${getPhotoId(photo)}-${index}`}
@@ -139,7 +174,7 @@ export default function Travel() {
         </div>
       ) : (
         <>
-          <p>Photos from places I&apos;ve visited. I just love traveling 🧭</p>
+          <p>Photos from places I&apos;ve visited. I just love <span style={{ whiteSpace: "nowrap" }}>traveling <Compass /></span></p>
           <nav className={styles.folderGrid} aria-label="Travel albums">
             {folders.map((folder) => (
               <GlassFolder key={folder.slug} {...folder}
