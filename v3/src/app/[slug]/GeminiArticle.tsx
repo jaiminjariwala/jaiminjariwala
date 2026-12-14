@@ -1,3 +1,4 @@
+import { FlowDiagram } from "./FlowDiagram";
 import { HeadingCurve } from "../HeadingCurve";
 import { DrawStroke } from "../DrawStroke";
 import { Highlight } from "../Highlight";
@@ -161,9 +162,7 @@ export function GeminiArticle({ project }: { project: PortfolioProject }) {
         <span className={styles.parentHeading} aria-hidden="true"><HeadingCurve />How it works</span>
         <h3>Request flow</h3>
         <p>This shows how information travels through the application.</p>
-        <a className={styles.workflow} href="/media/gemini-lite/request-flow.svg" target="_blank" rel="noopener" aria-label="Open the full-size request flow diagram">
-          <Image src="/media/gemini-lite/request-flow.svg" width={1100} height={1372} alt="SwiftUI sends prompts through WorkspaceStore to the local parser or Gemini API. Forecasts, charts, replies, and editable diagrams are saved in the workspace." />
-        </a>
+        <FlowDiagram name="request" description="Request flow diagram" />
         <MermaidSource />
         <nav className={styles.sources} aria-label="Gemini Lite source files">
           {sources.map(([name, file]) => <a className="inkLine" key={file} href={repo + "/blob/main/Sources/GeminiLiteCore/" + file + ".swift"}>{name}</a>)}

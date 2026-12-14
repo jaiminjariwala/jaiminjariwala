@@ -1,3 +1,4 @@
+import { FlowDiagram } from "./FlowDiagram";
 import { HeadingCurve } from "../HeadingCurve";
 import { Highlight } from "../Highlight";
 import Image from "next/image";
@@ -89,7 +90,7 @@ export function LibraryArticle({ project }: { project: PortfolioProject }) {
         <span className={styles.parentHeading}><HeadingCurve />When is a new version created?</span>
         <h3>Save and restore flow</h3>
         <p>On a normal save, a PostgreSQL trigger takes a snapshot. On restore, a database function checks that the signed-in user owns the version, copies its code and metadata back to the component and skips the snapshot trigger for that operation.</p>
-        <Diagram name="version-flow" height={1032} alt="Saving edits creates a new version. Restoring checks ownership and makes the selected version current without creating a copy." />
+        <FlowDiagram name="versions" description="Saving edits creates a new version. Restoring checks ownership and makes the selected version current without creating a copy." />
         <MermaidSource mermaid={versionFlow} />
         <nav className={styles.sources} aria-label="Database source">
           <a className="inkLine" href={repo + "/blob/main/supabase/community-features.sql"}>Tables and policies</a>

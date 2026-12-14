@@ -172,82 +172,171 @@ a.note:hover { color: #1778d9 }
 .credits li::before { content: counter(credit); vertical-align: super; font-size: 9px; margin-right: 4px }
 
 .guide {
+  --panel: min(276px, calc(100vw - 32px));
+  --row-height: 26px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
   position: fixed;
-  bottom: calc(30px + env(safe-area-inset-bottom));
+  bottom: calc(24px + env(safe-area-inset-bottom));
   left: 50%;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 100%;
+  grid-template-rows: 0fr auto;
+  justify-items: center;
+  width: min(var(--pill, 150px), var(--panel));
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fafaf9;
+  box-shadow: 0 0 0 .5px #00000012, 0 1px 2px #0000000a,
+    0 6px 14px -4px #00000012, 0 18px 40px -12px #00000024;
+  color: rgb(18 18 18 / 78%);
+  font-size: 13px;
+  font-weight: 490;
+  letter-spacing: -.096px;
+  line-height: 18px;
   transform: translate(-50%, 8px);
   opacity: 0;
   visibility: hidden;
-  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
 }
 .guide[data-visible] {
   transform: translate(-50%, 0);
   opacity: 1;
   visibility: visible;
 }
+.guide[data-open="true"] {
+  grid-template-rows: 1fr auto;
+  width: var(--panel);
+  border-radius: 16px;
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  @media not (prefers-reduced-transparency: reduce) {
+    .guide {
+      background: rgb(253 253 252 / 30%);
+      -webkit-backdrop-filter: blur(5px) contrast(.7) brightness(1.2) saturate(1.9);
+      backdrop-filter: blur(5px) var(--lens,) contrast(.7) brightness(1.2) saturate(1.9);
+    }
+    .guide[data-open="true"] {
+      background-color: rgb(253 253 252 / 82%);
+      backdrop-filter: blur(14px) contrast(.78) brightness(1.13) saturate(1.7);
+    }
+  }
+}
+.guide::before, .guide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.guide::before {
+  padding: 1px;
+  background: linear-gradient(170deg, white, #fff9 30%, #ffffff40 62%, #ffffffb3);
+  mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0);
+}
+.guide::after {
+  box-shadow: inset 0 1px 1px #ffffffe6, inset 0 6px 10px -6px #fffc,
+    inset 0 -8px 12px -10px #00000012;
+}
+.guide button {
+  position: relative;
+  grid-row: 2;
+  width: 100%;
+  min-height: 32px;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  display: grid;
+  place-items: center;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.guide button::before {
+  content: "";
+  position: absolute;
+  inset: 0 12px auto;
+  height: 1px;
+  background: #0000000e;
+  opacity: 0;
+}
+.guide[data-open="true"] button::before { opacity: 1 }
+.guideLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 0 12px;
+  width: max-content;
+  max-width: var(--panel);
+  white-space: nowrap;
+}
+.guideLabel span:last-child { overflow: hidden; text-overflow: ellipsis }
+.guideLabel svg { flex: none }
+.guideClip {
+  grid-row: 1;
+  width: var(--panel);
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  opacity: 0;
+}
+.guide[data-open="true"] .guideClip { opacity: 1 }
+.guide nav {
+  position: relative;
+  flex: none;
+  padding: 6px;
+  max-height: calc(100dvh - 110px - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.guide nav::before {
+  content: "";
+  position: absolute;
+  inset: 0 6px auto;
+  height: var(--row-height);
+  border-radius: 24px;
+  background: #00000009;
+  transform: translateY(var(--row, 0px));
+  opacity: 0;
+  pointer-events: none;
+}
+.guide nav[data-hover]::before { opacity: 1 }
+.guide a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--row-height);
+  padding: 0 8px 0 30px;
+  color: #0009;
+  white-space: nowrap;
+}
+.guide a svg { position: absolute; left: 7px }
+.guide a:is(:hover, :focus-visible, [aria-current]) { color: var(--ink) }
+.guide :is(button, a):focus-visible { outline-offset: -3px; border-radius: 16px }
+@media (pointer: coarse) {
+  .guide { --row-height: 44px }
+  .guide a:active { background: #00000009; border-radius: 22px }
+}
 @media (prefers-reduced-motion: no-preference) {
   .guide {
-    transition: opacity .3s, transform .52s cubic-bezier(.22,1,.36,1), visibility 0s .3s;
+    transition: opacity .25s, transform .45s var(--ease), visibility 0s .25s,
+      grid-template-rows .32s cubic-bezier(.32,0,.2,1), width .34s var(--ease),
+      border-radius .3s, background-color .25s;
   }
   .guide[data-visible] { transition-delay: 0s }
-  .guide summary span:last-child { animation: changeSection .24s ease-out }
+  .guide[data-open="true"] { transition-duration: .25s,.45s,0s,.4s,.4s,.3s,.25s }
+  .guideClip, .guide button::before { transition: opacity .2s }
+  .guide nav::before { transition: opacity .12s, transform .18s var(--ease) }
+  .guide a { transition: color .15s }
+  .guideLabel span:last-child { animation: changeSection .24s ease-out }
 }
 @keyframes changeSection {
   from { opacity: 0; transform: translateY(3px); filter: blur(2px) }
 }
-.guide summary, .guide nav {
-  background: #f6f6f4;
-  border: 1px solid transparent;
-  box-shadow:
-    inset 0 1px 1px #fffffff0, inset 0 -1px 2px #00000009,
-    0 0 0 .5px #0000001a, 0 1px 2px #0000000a,
-    0 6px 14px -4px #00000012, 0 18px 40px -12px #00000024;
-}
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  @media not (prefers-reduced-transparency: reduce) {
-    .guide summary, .guide nav {
-      background: rgb(253 253 252 / 40%);
-      border-color: #ffffff85;
-      -webkit-backdrop-filter: blur(10px) contrast(.7) brightness(1.2) saturate(1.9);
-      backdrop-filter: blur(10px) contrast(.7) brightness(1.2) saturate(1.9);
-    }
-    .guide nav { background: rgb(253 253 252 / 74%) }
-  }
-}
-.guide summary {
-  display: flex;
-  align-items: center;
-  white-space: nowrap;
-  gap: 9px;
-  cursor: pointer;
-  padding: 5px 16px;
-  border-radius: 30px;
-  font-size: 13px;
-  font-weight: 490;
-  color: #000b;
-  list-style: none;
-}
-.guide summary::-webkit-details-marker { display: none }
-.guide summary span:first-child {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: conic-gradient(#333 max(3%, calc(100% * var(--progress, 0))), #dcdcdc 0);
-  mask: radial-gradient(circle, transparent 4.5px, black 5px);
-}
-.guide nav {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: 204px;
-  max-height: calc(100dvh - 100px);
-  overflow-y: auto;
-  padding: 6px;
-  border-radius: 16px;
-}
-.guide a { display: block; padding: 5px 10px; border-radius: 9px; font-size: 13px }
-.guide a:hover, .guide a[aria-current] { background: #0000000a }
 @media (max-width: 960px) {
   .annotated .note { display: none }
   .sun, .diagramSketch { width: 53px; top: -16px; left: auto; right: 0; background: var(--paper) }
@@ -256,7 +345,37 @@ a.note:hover { color: #1778d9 }
   .note svg { width: 28px; top: 3px }
   .rule .note svg { width: 9px; top: -5px; right: calc(100% + 8px) }
 }
+@media (max-width: 600px) {
+  .overview a.note, .rule .note { display: none }
+
+}
 @media (max-width: 500px) {
   .story section { margin-top: 40px }
-  .story section:not(.overview) h2 + p { margin-top: 22px }
+  .story section:not(.overview, .intro) h2 + p { margin-top: 22px }
 }
+
+.flowPanel { position: relative }
+.flowGraphic svg { display: block; width: 100%; height: auto; transform-origin: 50% 0 }
+.replayFlow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  padding: 10px;
+  min-height: 40px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.replayFlow:hover { color: var(--ink) }
+@media (prefers-reduced-motion: reduce) {
+  .replayFlow { display: none }
+}
+
+/* The lighting flow starts with two cards spanning the full row. */
+.flowGraphic[data-flow="lighting"] { padding-top: 36px }

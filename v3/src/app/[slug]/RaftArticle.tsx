@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FlowDiagram } from "./FlowDiagram";
 import type { PortfolioProject } from "@/portfolioProjects";
 import { HeadingCurve } from "../HeadingCurve";
 import { Highlight } from "../Highlight";
@@ -20,7 +20,6 @@ const writeFlow = `flowchart TD
 export function RaftArticle({ project }: { project: PortfolioProject }) {
   const repo = project.links[0].href;
   const source = repo.replace("/tree/", "/blob/") + "/";
-  const diagram = "/media/sharded-raft-kv/write-flow.svg";
   return (
     <div className={styles.story}>
       <p className={styles.lead}>I built a distributed key-value database in Go to answer one question. <Highlight>If the server that saved a row goes offline, can I still read it?</Highlight></p>
@@ -49,9 +48,7 @@ export function RaftArticle({ project }: { project: PortfolioProject }) {
         <span className={styles.parentHeading}><HeadingCurve />When can the database say “saved”?</span>
         <h3>Following a write</h3>
         <p>The leader records the write in its own log and sends it to both followers. Once one follower has also stored it and replied, two of the three servers have the entry. That’s the majority Raft needs to commit the write.</p>
-        <a className={styles.workflow} href={diagram} target="_blank" rel="noopener" aria-label="Open the full-size write flow">
-          <Image src={diagram} width={1100} height={890} alt="The leader logs 101 = Maya and replicates it to both followers. After at least one acknowledges, the leader commits, applies and persists the write before returning a receipt." />
-        </a>
+        <FlowDiagram name="writes" description="The leader logs 101 = Maya and replicates it to both followers. After at least one acknowledges, the leader commits, applies and persists the write before returning a receipt." />
         <MermaidSource mermaid={writeFlow} />
         <nav className={styles.sources} aria-label="Write source">
           <a className="inkLine" href={source + "client.go"}>Client requests</a>
