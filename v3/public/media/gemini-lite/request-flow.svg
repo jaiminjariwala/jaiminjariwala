@@ -8,96 +8,96 @@
     </marker>
   </defs>
   <g fill="none" stroke="#898d97" stroke-width="1.2" marker-end="url(#tip)">
-    <path data-start="260" data-duration="330" d="M271 54V82" />
-    <path data-start="840" data-duration="330" d="M271 118V146" />
-    <path data-start="1270" data-duration="300" d="M382 165H347" stroke-dasharray="4 4" />
-    <path data-start="1650" data-duration="610" d="M243 182V194Q243 201 236 201H116Q109 201 109 208V221" />
-    <path data-start="1740" data-duration="520" d="M300 182V194Q300 201 307 201H356Q363 201 363 208V221" />
-    <path data-start="2500" data-duration="460" d="M79 257V325" />
-    <path data-start="2520" data-duration="530" d="M139 257V273Q139 280 146 280H194Q201 280 201 287V325" />
-    <path data-start="2490" data-duration="780" d="M324 257V296Q324 303 317 303H104Q97 303 97 310V325" />
-    <path data-start="2880" data-duration="320" d="M232 303V325" />
-    <path data-start="2770" data-duration="480" d="M352 257V325" />
-    <path data-start="2810" data-duration="560" d="M390 257V273Q390 280 397 280H462Q469 280 469 287V325" />
-    <path data-start="3490" data-duration="320" d="M79 361V395" />
-    <path data-start="4070" data-duration="680" d="M79 431V533" />
-    <path data-start="3620" data-duration="320" d="M216 361V395" />
-    <path data-start="3660" data-duration="760" d="M253 361V370Q253 377 260 377H281Q288 377 288 384V440Q288 447 281 447H253Q246 447 246 454V458" />
-    <path data-start="4180" data-duration="740" d="M181 431V437Q181 444 174 444H155Q148 444 148 451V505Q148 512 155 512H181Q188 512 188 519V533" />
-    <path data-start="4620" data-duration="310" d="M231 494V533" />
-    <path data-start="3690" data-duration="1120" d="M453 361V533" />
-    <path data-start="5970" data-duration="1280" d="M508 552H531Q542 552 542 541V115Q542 101 528 101H383Q369 101 369 115V130Q369 138 361 138H327Q320 138 320 145V146" stroke-dasharray="5 4" stroke="#4385c7" />
-    <path data-start="5150" data-duration="560" d="M79 569V593q0 7 7 7H206q7 0 7 7V629" />
-    <path data-start="5190" data-duration="520" d="M216 569V593q0 7 7 7H240q7 0 7 7V629" />
-    <path data-start="4930" data-duration="780" d="M342 361V593q0 7 -7 7H302q-7 0 -7 7V629" />
-    <path data-start="5150" data-duration="560" d="M453 569V593q0 7 -7 7H336q-7 0 -7 7V629" />
+    <path d="M271 54V82" />
+    <path d="M271 118V146" />
+    <path d="M382 165H347" stroke-dasharray="4 4" />
+    <path d="M243 182V194Q243 201 236 201H116Q109 201 109 208V221" />
+    <path d="M300 182V194Q300 201 307 201H356Q363 201 363 208V221" />
+    <path d="M79 257V325" />
+    <path d="M139 257V273Q139 280 146 280H194Q201 280 201 287V325" />
+    <path d="M324 257V296Q324 303 317 303H104Q97 303 97 310V325" />
+    <path d="M232 303V325" />
+    <path d="M352 257V325" />
+    <path d="M390 257V273Q390 280 397 280H462Q469 280 469 287V325" />
+    <path d="M79 361V395" />
+    <path d="M79 431V533" />
+    <path d="M216 361V395" />
+    <path d="M253 361V370Q253 377 260 377H281Q288 377 288 384V440Q288 447 281 447H253Q246 447 246 454V458" />
+    <path d="M181 431V437Q181 444 174 444H155Q148 444 148 451V505Q148 512 155 512H181Q188 512 188 519V533" />
+    <path d="M231 494V533" />
+    <path d="M453 361V533" />
+    <path d="M508 552H531Q542 552 542 541V115Q542 101 528 101H383Q369 101 369 115V130Q369 138 361 138H327Q320 138 320 145V146" stroke-dasharray="5 4" stroke="#4385c7" />
+    <path d="M79 569V593q0 7 7 7H206q7 0 7 7V629" />
+    <path d="M216 569V593q0 7 7 7H240q7 0 7 7V629" />
+    <path d="M342 361V593q0 7 -7 7H302q-7 0 -7 7V629" />
+    <path d="M453 569V593q0 7 -7 7H336q-7 0 -7 7V629" />
   </g>
-  <text data-start="6220" x="533" y="450" text-anchor="middle" font-size="13" fill="#225e9e" transform="rotate(-90 533 450)">Area edit</text>
-  <g data-start="0" transform="translate(271 37)">
+  <text x="533" y="450" text-anchor="middle" font-size="13" fill="#225e9e" transform="rotate(-90 533 450)">Area edit</text>
+  <g transform="translate(271 37)">
     <rect x="-79" y="-17" width="158" height="34" rx="9" fill="#fff" stroke="#000" stroke-opacity=".1" />
     <text text-anchor="middle" y="5" font-size="14" fill="#202126">On-device dictation</text>
   </g>
-  <g data-start="560" transform="translate(271 101)">
+  <g transform="translate(271 101)">
     <rect x="-74" y="-17" width="148" height="34" rx="9" fill="#fff" stroke="#000" stroke-opacity=".1" />
     <text text-anchor="middle" y="5" font-size="14" fill="#202126">SwiftUI composer</text>
   </g>
-  <g data-start="1140" transform="translate(271 165)">
+  <g transform="translate(271 165)">
     <rect x="-74" y="-17" width="148" height="34" rx="9" fill="#b3dcff" stroke="#000" stroke-opacity=".1" />
     <text text-anchor="middle" y="5" font-size="14" fill="#202126">WorkspaceStore</text>
   </g>
-  <g data-start="1050" transform="translate(430 165)">
+  <g transform="translate(430 165)">
     <rect x="-48" y="-17" width="96" height="34" rx="9" fill="#fff" stroke="#000" stroke-opacity=".1" />
     <text text-anchor="middle" y="5" font-size="14" fill="#202126">Keychain</text>
   </g>
-  <g data-start="2210" transform="translate(109 240)">
+  <g transform="translate(109 240)">
     <rect x="-58" y="-17" width="116" height="34" rx="9" fill="#dff2ff" stroke="#000" stroke-opacity=".1" />
     <text text-anchor="middle" y="5" font-size="14" fill="#202126">Local parser</text>
   </g>
-  <g data-start="2260" transform="translate(363 240)">
+  <g transform="translate(363 240)">
     <rect x="-56" y="-17" width="112" height="34" rx="9" fill="#dff2ff" stroke="#000" stroke-opacity=".1" />
     <text text-anchor="middle" y="5" font-size="14" fill="#202126">Gemini API</text>
   </g>
-  <g data-start="3070" transform="translate(79 344)">
+  <g transform="translate(79 344)">
     <rect x="-61.5" y="-17" width="123" height="34" rx="9" fill="#dff2ff" stroke="#000" stroke-opacity=".1" />
     <text text-anchor="middle" y="5" font-size="14" fill="#202126">WeatherClient</text>
   </g>
-  <g data-start="3170" transform="translate(216 344)">
+  <g transform="translate(216 344)">
     <rect x="-61.5" y="-17" width="123" height="34" rx="9" fill="#dff2ff" stroke="#000" stroke-opacity=".1" />
     <text text-anchor="middle" y="5" font-size="14" fill="#202126">StatisticsClient</text>
   </g>
-  <g data-start="3240" transform="translate(342 344)">
+  <g transform="translate(342 344)">
     <rect x="-51" y="-17" width="102" height="34" rx="9" fill="#dff2ff" stroke="#000" stroke-opacity=".1" />
     <text text-anchor="middle" y="5" font-size="14" fill="#202126">Chat reply</text>
   </g>
-  <g data-start="3350" transform="translate(469 344)">
+  <g transform="translate(469 344)">
     <rect x="-65" y="-17" width="130" height="34" rx="9" fill="#dff2ff" stroke="#000" stroke-opacity=".1" />
     <text text-anchor="middle" y="5" font-size="14" fill="#202126">Diagram preview</text>
   </g>
-  <g data-start="3800" transform="translate(79 414)">
+  <g transform="translate(79 414)">
     <rect x="-58" y="-17" width="116" height="34" rx="9" fill="#fff" stroke="#000" stroke-opacity=".1" />
     <text text-anchor="middle" y="5" font-size="14" fill="#202126">Open-Meteo</text>
   </g>
-  <g data-start="3910" transform="translate(216 414)">
+  <g transform="translate(216 414)">
     <rect x="-56" y="-17" width="112" height="34" rx="9" fill="#fff" stroke="#000" stroke-opacity=".1" />
     <text text-anchor="middle" y="5" font-size="14" fill="#202126">World Bank</text>
   </g>
-  <g data-start="4390" transform="translate(216 477)">
+  <g transform="translate(216 477)">
     <rect x="-60" y="-17" width="120" height="34" rx="9" fill="#fff" stroke="#000" stroke-opacity=".1" />
     <text text-anchor="middle" y="5" font-size="14" fill="#202126">Gemini Search</text>
   </g>
-  <g data-start="4730" transform="translate(79 552)">
+  <g transform="translate(79 552)">
     <rect x="-50.5" y="-17" width="101" height="34" rx="9" fill="#cce8ff" stroke="#000" stroke-opacity=".1" />
     <text text-anchor="middle" y="5" font-size="14" fill="#202126">Forecast</text>
   </g>
-  <g data-start="4900" transform="translate(216 552)">
+  <g transform="translate(216 552)">
     <rect x="-47" y="-17" width="94" height="34" rx="9" fill="#cce8ff" stroke="#000" stroke-opacity=".1" />
     <text text-anchor="middle" y="5" font-size="14" fill="#202126">Chart</text>
   </g>
-  <g data-start="4800" transform="translate(453 552)">
+  <g transform="translate(453 552)">
     <rect x="-55" y="-17" width="110" height="34" rx="9" fill="#cce8ff" stroke="#000" stroke-opacity=".1" />
     <text text-anchor="middle" y="5" font-size="14" fill="#202126">Excalidraw</text>
   </g>
-  <g data-start="5690" transform="translate(271 648)">
+  <g transform="translate(271 648)">
     <rect x="-79" y="-17" width="158" height="34" rx="9" fill="#b3dcff" stroke="#000" stroke-opacity=".1" />
     <text text-anchor="middle" y="5" font-size="14" fill="#202126">Saved workspace</text>
   </g>

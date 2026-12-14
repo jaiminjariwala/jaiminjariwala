@@ -3,19 +3,9 @@ import type { PortfolioProject } from "@/portfolioProjects";
 import { HeadingCurve } from "../HeadingCurve";
 import { Highlight } from "../Highlight";
 import { ArticleGuide } from "./ArticleGuide";
-import { MermaidSource } from "./GeminiControls";
 import { ProjectGallery } from "./ProjectGallery";
 import { RaftCluster } from "./RaftCluster";
 import styles from "./Gemini.module.css";
-
-const writeFlow = `flowchart TD
-    A[Save 101 = Maya] --> B[Leader persists the log entry]
-    B --> C[Follower 1]
-    B --> D[Follower 2]
-    C -->|Persist and acknowledge| E[Wait for at least one follower]
-    D -->|Persist and acknowledge| E
-    E --> F[Leader commits, applies and persists the write]
-    F --> G[Return a receipt]`;
 
 export function RaftArticle({ project }: { project: PortfolioProject }) {
   const repo = project.links[0].href;
@@ -49,7 +39,6 @@ export function RaftArticle({ project }: { project: PortfolioProject }) {
         <h3>Following a write</h3>
         <p>The leader records the write in its own log and sends it to both followers. Once one follower has also stored it and replied, two of the three servers have the entry. That’s the majority Raft needs to commit the write.</p>
         <FlowDiagram name="writes" description="The leader logs 101 = Maya and replicates it to both followers. After at least one acknowledges, the leader commits, applies and persists the write before returning a receipt." />
-        <MermaidSource mermaid={writeFlow} />
         <nav className={styles.sources} aria-label="Write source">
           <a className="inkLine" href={source + "client.go"}>Client requests</a>
           <a className="inkLine" href={source + "api/raftv1/raft.proto"}>RPC definitions</a>

@@ -3,20 +3,9 @@ import type { PortfolioProject } from "@/portfolioProjects";
 import { HeadingCurve } from "../HeadingCurve";
 import { Highlight } from "../Highlight";
 import { ArticleGuide } from "./ArticleGuide";
-import { MermaidSource } from "./GeminiControls";
 import { ProjectGallery } from "./ProjectGallery";
 import { RoomDemo } from "./RoomDemo";
 import styles from "./Gemini.module.css";
-
-const lightingFlow = `flowchart TD
-    A[Tap a fixture] --> C[RoomLights]
-    B[Tap a group] --> C
-    C --> D[SwiftUI updates the room]
-    D --> E[Bedroom 1]
-    D --> F[Bedroom 2 and Bathroom 1]
-    E --> G[Select one of four photos]
-    F --> H[Combine active fixture masks]
-    H --> I[Blend the dark and lit photos]`;
 
 export function HomeViewArticle({ project }: { project: PortfolioProject }) {
   const repo = project.links[0].href;
@@ -49,7 +38,6 @@ export function HomeViewArticle({ project }: { project: PortfolioProject }) {
         <h3>System architecture</h3>
         <p>Each room keeps a list of lights in a Swift object called <code>RoomLights</code>. Each light is either on or off. Tapping a fixture changes one entry. Tapping a group changes several. SwiftUI reads the same list to update the controls and the room photo.</p>
         <FlowDiagram name="lighting" description="Fixture and group controls update RoomLights. Bedroom 1 selects a photo. Bedroom 2 and Bathroom 1 combine masks to blend two photos." />
-        <MermaidSource mermaid={lightingFlow} />
         <nav className={styles.sources} aria-label="Lighting source">
           <a className="inkLine" href={source + "WidgetCanvas.swift"}>Dashboard</a>
           <a className="inkLine" href={source + "RoomPrototype.swift"}>Room state</a>

@@ -4,21 +4,8 @@ import { Highlight } from "../Highlight";
 import Image from "next/image";
 import type { PortfolioProject } from "@/portfolioProjects";
 import { ArticleGuide } from "./ArticleGuide";
-import { MermaidSource } from "./GeminiControls";
 import { ProjectGallery } from "./ProjectGallery";
 import styles from "./Gemini.module.css";
-
-const versionFlow = `flowchart TD
-    Owner[Component owner] --> Save[Save edits]
-    Owner --> Restore[Restore a version]
-    Save --> Write[Write the component]
-    Write --> Trigger[Run the snapshot trigger]
-    Trigger --> New[Create the next version and mark it current]
-    Restore --> Check[Check version ownership]
-    Check --> Skip[Restore without a snapshot]
-    Skip --> Existing[Mark the selected version current]
-    New --> UI[Show the current component]
-    Existing --> UI`;
 
 function Diagram({ name, alt, height }: { name: string; alt: string; height: number }) {
   const src = `/media/component-library/${name}.svg`;
@@ -91,7 +78,6 @@ export function LibraryArticle({ project }: { project: PortfolioProject }) {
         <h3>Save and restore flow</h3>
         <p>On a normal save, a PostgreSQL trigger takes a snapshot. On restore, a database function checks that the signed-in user owns the version, copies its code and metadata back to the component and skips the snapshot trigger for that operation.</p>
         <FlowDiagram name="versions" description="Saving edits creates a new version. Restoring checks ownership and makes the selected version current without creating a copy." />
-        <MermaidSource mermaid={versionFlow} />
         <nav className={styles.sources} aria-label="Database source">
           <a className="inkLine" href={repo + "/blob/main/supabase/community-features.sql"}>Tables and policies</a>
           <a className="inkLine" href={repo + "/blob/main/supabase/version-history-upgrade.sql"}>Restore function</a>

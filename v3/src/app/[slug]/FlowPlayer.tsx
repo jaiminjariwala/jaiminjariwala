@@ -3,29 +3,40 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import styles from "./Gemini.module.css";
 
-export function FlowPlayer({ children, src, description, zoom }: {
-  children: ReactNode; src: string; description: string; zoom: number;
+export function FlowPlayer({ children, src, description, zoom, track }: {
+  children: ReactNode; src: string; description: string; zoom: number; track: string;
 }) {
   const link = useRef<HTMLAnchorElement>(null);
+  const layer = useRef<ShadowRoot | null>(null);
   const replay = useRef<() => void>(() => {});
 
   useLayoutEffect(() => {
-    const svg = link.current?.querySelector("svg");
-    if (!svg || !window.IntersectionObserver || !svg.animate) return;
+    const artwork = link.current?.querySelector("svg");
+    if (!artwork || !window.IntersectionObserver || !artwork.animate) return;
+    // Keep a static, standalone SVG for links and no-JS visitors. The live
+    // animation runs on a separate copy outside the page's query selectors.
+    const host = artwork.parentElement!;
+    if (layer.current?.host !== host) layer.current = host.attachShadow({ mode: "closed" });
+    const svg = artwork.cloneNode(true) as SVGSVGElement;
+    svg.style.cssText = "display:block;width:100%;height:auto;transform-origin:50% 0";
+    layer.current.replaceChildren(svg);
+    const nodes = svg.querySelectorAll<SVGElement>("*");
+    const cues = new DataView(Uint8Array.from(atob(track), c => c.charCodeAt(0)).buffer);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const animations: Animation[] = [];
     function clear() {
-      svg?.style.removeProperty("visibility");
+      svg.style.removeProperty("visibility");
       animations.splice(0).forEach(animation => animation.cancel());
     }
 
     function play() {
       clear();
-      if (reduced.matches || !svg) return;
-      for (const item of svg.querySelectorAll<SVGElement>("[data-start]")) {
-        const delay = Number(item.dataset.start);
+      if (reduced.matches) return;
+      for (let i = 0; i < cues.byteLength; i += 5) {
+        const item = nodes[cues.getUint8(i)];
+        const delay = cues.getUint16(i + 1);
         if (item instanceof SVGPathElement) {
-          const duration = Number(item.dataset.duration);
+          const duration = cues.getUint16(i + 3);
           const length = item.getTotalLength();
           // Cover the arrowhead until the stroke arrives. Restore dashed paths on completion.
           animations.push(item.animate([
@@ -62,7 +73,7 @@ export function FlowPlayer({ children, src, description, zoom }: {
       reduced.removeEventListener("change", clear);
       clear();
     };
-  }, [zoom]);
+  }, [zoom, track]);
 
   return (
     <div className={styles.flowPanel}>

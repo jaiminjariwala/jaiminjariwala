@@ -5,7 +5,7 @@ import { Highlight } from "../Highlight";
 import Image from "next/image";
 import type { PortfolioProject } from "@/portfolioProjects";
 import { ProjectGallery } from "./ProjectGallery";
-import { ArticleGuide, MermaidSource } from "./GeminiControls";
+import { ArticleGuide } from "./GeminiControls";
 import styles from "./Gemini.module.css";
 
 export function GeminiTitle() {
@@ -163,7 +163,6 @@ export function GeminiArticle({ project }: { project: PortfolioProject }) {
         <h3>Request flow</h3>
         <p>This shows how information travels through the application.</p>
         <FlowDiagram name="request" description="Request flow diagram" />
-        <MermaidSource />
         <nav className={styles.sources} aria-label="Gemini Lite source files">
           {sources.map(([name, file]) => <a className="inkLine" key={file} href={repo + "/blob/main/Sources/GeminiLiteCore/" + file + ".swift"}>{name}</a>)}
         </nav>
