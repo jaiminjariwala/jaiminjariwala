@@ -42,8 +42,13 @@ export function ArticleGuide({ sections }: { sections: string[][] }) {
 
   useLayoutEffect(() => {
     const menu = guide.current!;
+    const clip = list.current!.parentElement!;
+    let lastWidth = 0;
     const size = () => {
       const width = Math.ceil(label.current!.getBoundingClientRect().width);
+      menu.style.setProperty("--list-width", Math.ceil(clip.getBoundingClientRect().width) + "px");
+      if (width === lastWidth) return;
+      lastWidth = width;
       menu.style.setProperty("--pill", width + "px");
       if (width && CSS.supports("backdrop-filter", "url(#guideLens)")) {
         const map = lensMap(width);
@@ -56,6 +61,7 @@ export function ArticleGuide({ sections }: { sections: string[][] }) {
     size();
     const observer = new ResizeObserver(size);
     observer.observe(label.current!);
+    observer.observe(clip, { box: "border-box" });
     return () => observer.disconnect();
   }, []);
 

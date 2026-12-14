@@ -172,7 +172,8 @@ a.note:hover { color: #1778d9 }
 .credits li::before { content: counter(credit); vertical-align: super; font-size: 9px; margin-right: 4px }
 
 .guide {
-  --panel: min(276px, calc(100vw - 32px));
+  --limit: calc(100vw - 32px);
+  --panel: min(max(var(--list-width, 186px), var(--pill, 150px)), var(--limit));
   --row-height: 26px;
   --ease: cubic-bezier(.22, 1, .36, 1);
   position: fixed;
@@ -183,7 +184,7 @@ a.note:hover { color: #1778d9 }
   grid-template-columns: 100%;
   grid-template-rows: 0fr auto;
   justify-items: center;
-  width: min(var(--pill, 150px), var(--panel));
+  width: min(var(--pill, 150px), var(--limit));
   overflow: hidden;
   border-radius: 16px;
   background: #fafaf9;
@@ -268,14 +269,15 @@ a.note:hover { color: #1778d9 }
   gap: 8px;
   padding: 0 16px 0 12px;
   width: max-content;
-  max-width: var(--panel);
+  max-width: var(--limit);
   white-space: nowrap;
 }
 .guideLabel span:last-child { overflow: hidden; text-overflow: ellipsis }
 .guideLabel svg { flex: none }
 .guideClip {
   grid-row: 1;
-  width: var(--panel);
+  width: max-content;
+  max-width: var(--limit);
   min-height: 0;
   overflow: hidden;
   display: flex;
@@ -310,15 +312,14 @@ a.note:hover { color: #1778d9 }
   display: flex;
   align-items: center;
   height: var(--row-height);
-  padding: 0 8px 0 30px;
-  color: #0009;
+  padding: 0 10px 0 30px;
+  color: rgb(18 18 18 / 78%);
   white-space: nowrap;
 }
 .guide a svg { position: absolute; left: 7px }
 .guide a:is(:hover, :focus-visible, [aria-current]) { color: var(--ink) }
 .guide :is(button, a):focus-visible { outline-offset: -3px; border-radius: 16px }
 @media (pointer: coarse) {
-  .guide { --row-height: 44px }
   .guide a:active { background: #00000009; border-radius: 22px }
 }
 @media (prefers-reduced-motion: no-preference) {
