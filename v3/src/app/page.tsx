@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { portfolioProjects } from "@/portfolioProjects";
-import { AmazonMapLink } from "./AmazonMapLink";
+import { AmazonMapLink, RoleHint } from "./AmazonMapLink";
 import { Masthead } from "./Masthead";
 
 type Entry = {
@@ -48,7 +48,7 @@ const groups: { label: string; entries: Entry[] }[] = [
       { name: "Email", detail: "jaiminjariwala5@icloud.com", href: "mailto:jaiminjariwala5@icloud.com" },
       { name: "Résumé", detail: "PDF", href: "/JAIMIN_RESUME.pdf" },
       { name: "Travel", detail: "my photo albums", href: "/travel" },
-      { name: "Previous website", href: "https://jaiminjariwala-v2.vercel.app/" },
+      { name: "Previous portfolio (v2)", href: "https://jaiminjariwala-v2.vercel.app/" },
     ],
   },
 ];
@@ -67,7 +67,7 @@ function EntryLink({ name, detail, href, fresh }: Entry) {
       <span className="workLinks">
         <AmazonMapLink>{name}</AmazonMapLink>
         <span className="comma detail">, </span>
-        <Link href={href} className="detail">{detail}</Link>
+        <Link href={href} className="detail">{detail}<RoleHint /></Link>
       </span>
     );
   }

@@ -173,3 +173,35 @@ a:is(:hover, :focus-visible) .detail, a.detail:is(:hover, :focus-visible) { colo
 @media (max-width: 355px) {
   .meta { font-size: 13px }
 }
+
+.workLinks .detail[href] { position: relative }
+.roleHint {
+  position: absolute;
+  top: 68%;
+  left: 38%;
+  width: 34px;
+  height: 34px;
+  background: url("/cursors/glove-point.svg") center / contain no-repeat;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+}
+@media (min-width: 761px) {
+  .roleHint {
+    left: calc(38% + 16px);
+    width: 30px;
+    height: 30px;
+    margin-left: -0.9px;
+    transform-origin: 32% 2%;
+    rotate: -5deg;
+  }
+}
+.roleHint.showHint { animation: roleTap 2.6s .65s ease-in-out }
+@keyframes roleTap {
+  0%, 100% { opacity: 0; transform: translate(9px, 6px) }
+  22%, 48%, 72%, 85% { opacity: 1; transform: none }
+  35%, 60% { opacity: 1; transform: translateY(-3px) scale(.88) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roleHint.showHint { animation: none; display: none }
+}
