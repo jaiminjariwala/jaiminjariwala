@@ -201,8 +201,25 @@
   overscroll-behavior: contain;
   background: var(--paper);
 }
-.viewer[open] { display: grid; place-items: center }
+.viewer[open] { display: block }
 .viewer::backdrop { background: transparent }
+.rail {
+  display: flex;
+  height: 100%;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar { display: none }
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
 .fullPhoto {
   position: relative;
   transform-origin: top left;

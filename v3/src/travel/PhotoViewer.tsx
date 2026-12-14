@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import styles from "./Travel.module.css";
 
 // Map the uncropped photo to the exact portion visible in the grid's object-fit: cover tile.
@@ -22,28 +22,45 @@ export function PhotoViewer({ tile, onClose }: {
   onClose: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const photo = useRef<HTMLDivElement>(null);
+  const rail = useRef<HTMLDivElement>(null);
+  const [tiles] = useState(() => Array.from(
+    tile.closest('[role="region"]')!.querySelectorAll<HTMLImageElement>("a > img")
+  ));
+  const [index, setIndex] = useState(() => tiles.indexOf(tile));
+  const current = tiles[index];
   const back = useRef<HTMLButtonElement>(null);
   const dismiss = useRef(() => {});
 
   useLayoutEffect(() => {
     const viewer = dialog.current!;
-    const frame = photo.current!;
+    const strip = rail.current!;
     const button = back.current!;
     const album = tile.closest('[role="region"]')!;
     const mobile = matchMedia("(max-width: 760px)");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     viewer.showModal();
+    strip.scrollLeft = tiles.indexOf(tile) * strip.clientWidth;
+    let hidden = tile;
     const animations: Animation[] = [];
     const stop = () => animations.splice(0).forEach(animation => animation.cancel());
 
     function transition(closing: boolean) {
       stop();
-      if (reduced.matches || !frame.offsetWidth || !tile.naturalWidth) {
+      const page = Math.max(0, Math.min(tiles.length - 1, Math.round(strip.scrollLeft / strip.clientWidth)));
+      const active = tiles[page];
+      const frame = strip.children[page].firstElementChild as HTMLElement;
+      if (closing) {
+        strip.scrollLeft = page * strip.clientWidth;
+        hidden.removeAttribute("data-viewing");
+        hidden = active;
+        active.scrollIntoView({ block: "nearest", behavior: "instant" });
+      }
+      active.setAttribute("data-viewing", "");
+      if (!frame || reduced.matches || !frame.offsetWidth || !active.naturalWidth) {
         if (closing) viewer.close();
         return;
       }
-      const rect = tile.getBoundingClientRect();
+      const rect = active.getBoundingClientRect();
       const target = frame.getBoundingClientRect();
       const grid = album.getBoundingClientRect();
       const x = rect.left + rect.width / 2;
@@ -57,7 +74,7 @@ export function PhotoViewer({ tile, onClose }: {
         fill: "both",
       };
       const move = frame.animate([
-        tileFrame(tile, frame),
+        tileFrame(active, frame),
         { transform: "translate(0px, 0px) scale(1)", clipPath: "inset(0px 0px 0px 0px)" },
       ], timing);
       animations.push(move,
@@ -80,7 +97,6 @@ export function PhotoViewer({ tile, onClose }: {
       closing = true;
       transition(true);
     };
-    tile.setAttribute("data-viewing", "");
     transition(false);
     function resize() {
       stop();
@@ -90,25 +106,36 @@ export function PhotoViewer({ tile, onClose }: {
     return () => {
       window.removeEventListener("resize", resize);
       stop();
-      tile.removeAttribute("data-viewing");
+      hidden.removeAttribute("data-viewing");
       viewer.close();
     };
-  }, [tile]);
+  }, [tile, tiles]);
 
   return (
-    <dialog ref={dialog} className={styles.viewer} aria-label={tile.alt}
+    <dialog ref={dialog} className={styles.viewer} aria-label={current.alt}
+      onKeyDown={event => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const strip = rail.current!;
+        strip.scrollBy({ left: strip.clientWidth * (event.key === "ArrowLeft" ? -1 : 1) });
+      }}
       onPointerDown={event => event.stopPropagation()}
       onCancel={event => { event.preventDefault(); dismiss.current(); }}
-      onClose={event => { if (!event.currentTarget.open) onClose(); }}>
-      <div ref={photo} className={styles.fullPhoto} style={{
-        width: tile.naturalWidth ? `min(100%, ${100 * tile.naturalWidth / tile.naturalHeight}dvh)` : "100%",
-        aspectRatio: tile.naturalWidth ? `${tile.naturalWidth}/${tile.naturalHeight}` : "3/4",
+      onClose={event => {
+        if (event.currentTarget.open) return;
+        current.closest("a")?.focus({ preventScroll: true });
+        onClose();
       }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={tile.src} alt={tile.alt} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={tile.closest("a")!.href} alt="" decoding="async"
-          onError={event => { event.currentTarget.hidden = true; }} />
+      <div ref={rail} className={styles.rail} onScroll={({ currentTarget: strip }) => {
+        if (!strip.clientWidth) return;
+        const page = Math.round(strip.scrollLeft / strip.clientWidth);
+        setIndex(Math.max(0, Math.min(tiles.length - 1, page)));
+      }}>
+        {tiles.map((image, i) => (
+          <div key={image.alt} className={styles.slide} aria-hidden={i !== index}>
+            {Math.abs(index - i) <= 1 && <FullPhoto tile={image} active={i === index} />}
+          </div>
+        ))}
       </div>
       <button ref={back} type="button" className={`${styles.galleryBack} ${styles.viewerBack}`} aria-label="Back to album"
         onClick={() => dismiss.current()}>
@@ -119,5 +146,19 @@ export function PhotoViewer({ tile, onClose }: {
         Back
       </button>
     </dialog>
+  );
+}
+
+function FullPhoto({ tile, active }: { tile: HTMLImageElement; active: boolean }) {
+  const [ratio, setRatio] = useState(() => tile.naturalWidth / tile.naturalHeight || 3 / 4);
+  return (
+    <div className={styles.fullPhoto} style={{ width: `min(100%, ${100 * ratio}dvh)`, aspectRatio: ratio }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={tile.src} alt={tile.alt} draggable={false}
+        onLoad={({ currentTarget }) => setRatio(currentTarget.naturalWidth / currentTarget.naturalHeight)} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {active && <img src={tile.closest("a")!.href} alt="" decoding="async" draggable={false}
+        onError={event => { event.currentTarget.hidden = true; }} />}
+    </div>
   );
 }
