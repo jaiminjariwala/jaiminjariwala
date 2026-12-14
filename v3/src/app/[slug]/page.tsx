@@ -5,6 +5,7 @@ import { experienceRoles } from "@/portfolioExperience";
 import { RaftArticle } from "./RaftArticle";
 import { LibraryArticle } from "./LibraryArticle";
 import Travel from "@/travel/Travel";
+import { HomeViewArticle } from "./HomeViewArticle";
 import { ProjectGallery } from "./ProjectGallery";
 import { ProjectHome } from "./ProjectHome";
 import { GeminiArticle, GeminiTitle } from "./GeminiArticle";
@@ -44,6 +45,8 @@ export default async function Article({ params }: Props) {
           <GeminiArticle project={article.project} />
         ) : "project" in article && slug === "sharded-raft-kv" ? (
           <RaftArticle project={article.project} />
+        ) : "project" in article && slug === "apple-homeview-simulator" ? (
+          <HomeViewArticle project={article.project} />
         ) : "project" in article ? (
           <>
             <p>{article.project.description}</p>

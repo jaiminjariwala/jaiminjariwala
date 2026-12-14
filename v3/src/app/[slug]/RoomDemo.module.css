@@ -1,0 +1,91 @@
+.demo { margin: 20px auto 0; max-width: 500px }
+/* The simulator's 946 × 1042 reference has its screen centered at x = 489.
+   Trim the outer whitespace by 69px on the left and 36px at the top. */
+.device {
+  position: relative;
+  aspect-ratio: 840 / 960;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.device::before {
+  content: "";
+  position: absolute;
+  width: calc(100% * 946 / 840);
+  height: calc(100% * 1042 / 960);
+  left: calc(-100% * 69 / 840);
+  top: calc(-100% * 36 / 960);
+  background: url("/media/apple-homeview-simulator/HomeViewFront.png") center / contain no-repeat;
+  mix-blend-mode: multiply;
+}
+.device::after, .room {
+  position: absolute;
+  left: calc(100% * 88 / 840);
+  top: calc(100% * 80 / 960);
+  width: calc(100% * 664 / 840);
+  aspect-ratio: 1;
+}
+.device::after {
+  content: "";
+  background: black;
+  border-radius: 13%;
+  transform: scale(1.02);
+}
+.room {
+  z-index: 1;
+  background: #26221f;
+  mask: url("/media/apple-homeview-simulator/DisplayAperture.png") center / contain no-repeat;
+}
+.photo { object-fit: cover; object-position: center top; opacity: 0 }
+.photo[data-visible="true"] { opacity: 1 }
+.room button {
+  color: white;
+  background: #16131085;
+  border: 1px solid #ffffff60;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 520;
+  border-radius: 40px;
+  touch-action: manipulation;
+}
+.room button:focus-visible { outline: 3px solid white; outline-offset: 2px }
+.room .ceiling, .room .desk {
+  position: absolute;
+  width: max(44px, 18%);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+}
+.ceiling { top: 14.4%; left: 67.3% }
+.desk { top: 60.3%; left: 36.7% }
+.room > button::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid white;
+  background: radial-gradient(circle, white 3px, #0005 4px);
+  box-shadow: 0 1px 6px #0005;
+}
+.room > button[aria-pressed="true"]::before {
+  background: radial-gradient(circle, #ffe45e 3px, #0006 4px);
+}
+.controls { position: absolute; right: 8%; bottom: 8%; display: flex; gap: 1.4cqw; font-size: clamp(12px, 3cqw, 14px) }
+.controls button {
+  display: grid;
+  place-items: center;
+  height: clamp(36px, 9cqw, 44px);
+  padding: 0 2.6cqw;
+  backdrop-filter: blur(14px);
+}
+.controls button:last-child { padding: 0; aspect-ratio: 1 }
+.controls button[aria-pressed="true"] { background: #fffef0ea; color: #2f2419 }
+.demo figcaption { margin-top: 14px; color: #737373; text-align: center; font-size: 12px }
+@media (prefers-reduced-motion: no-preference) {
+  .photo[data-visible="true"] { animation: light 180ms ease-out }
+  @keyframes light { from { filter: brightness(.9) } }
+  .room > button::before { transition: transform .18s ease }
+  .room > button:is(:hover, :focus-visible)::before { transform: scale(1.2) }
+}
