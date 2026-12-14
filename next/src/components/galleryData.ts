@@ -122,7 +122,6 @@ export const photoSections:PhotoSection[] = [
       "IMG_1511_hazeln",
       "IMG_1507_jgoyis",
       "IMG_1494_f1rdit",
-      "samples/people/boy-snow-hoodie",
     ],
   },
   {
