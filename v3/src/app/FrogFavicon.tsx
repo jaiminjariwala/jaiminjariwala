@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import frog from "../../public/jaimin-frog.png";
 
 // Cache the small set of poses instead of re-encoding a PNG on every tick.
 function makeFrames(face: HTMLImageElement) {
@@ -98,5 +99,5 @@ export function FrogFavicon() {
     };
   }, []);
 
-  return <link ref={link} rel="icon" href="/jaimin-frog.png?v=2" type="image/png" sizes="64x64" />;
+  return <link ref={link} rel="icon" href={frog.src} type="image/png" sizes="64x64" />;
 }

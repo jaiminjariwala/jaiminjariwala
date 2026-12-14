@@ -12,7 +12,7 @@ const enlarged = eyes.map(([x, y, rx, ry], i) => `
 
 function render(angle, size) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-    width="448" height="448" viewBox="0 0 224 224">
+    width="448" height="448" viewBox="${angle ? "-22 -20 256 256" : "0 0 224 224"}">
     <defs><g id="frog" transform="translate(-568 -272)">${artwork}</g></defs>
     <g transform="rotate(${angle} 112 112) translate(2 5) scale(.98)">
       <use xlink:href="#frog"/>${enlarged}
@@ -29,10 +29,7 @@ header.writeUInt16LE(sizes.length, 4);
 const images = [];
 let offset = header.length;
 for (const [i, size] of sizes.entries()) {
-  const pad = size / 16;
-  const png = await sharp(await render(-14, 256)).resize(size - pad * 2)
-    .extend({ top: pad, bottom: pad, left: pad, right: pad, background: "#0000" })
-    .png().toBuffer();
+  const png = await render(-14, size);
   const p = 6 + i * 16;
   header[p] = header[p + 1] = size;
   header.writeUInt16LE(1, p + 4);
@@ -44,3 +41,5 @@ for (const [i, size] of sizes.entries()) {
 }
 await writeFile("public/favicon.ico", Buffer.concat([header, ...images]));
 await writeFile("public/jaimin-frog.png", images.at(-1));
+await sharp(await render(-14, 180))
+  .flatten({ background: "#fff" }).png().toFile("public/apple-touch-icon.png");
