@@ -192,8 +192,18 @@ a.note:hover { color: #1778d9 }
       backdrop-filter: blur(5px) var(--lens,) contrast(.7) brightness(1.2) saturate(1.9);
     }
     .guide[data-open="true"] {
-      background-color: rgb(253 253 252 / 82%);
-      backdrop-filter: blur(14px) contrast(.78) brightness(1.13) saturate(1.7);
+      background: linear-gradient(155deg, #ffffff8c, #ffffff52 46%, #fafaff73);
+      -webkit-backdrop-filter: blur(12px) saturate(1.65) contrast(.75) brightness(1.13);
+      backdrop-filter: blur(12px) saturate(1.65) contrast(.75) brightness(1.13);
+      box-shadow: 0 0 0 .5px #35354f1a, 0 4px 14px -10px #35354f66,
+        0 11px 28px -10px #35354f29;
+    }
+    .guide[data-open="true"]::before {
+      background: linear-gradient(145deg, white, #ffffff50 36%, #ffffff26 64%, white);
+    }
+    .guide[data-open="true"]::after {
+      box-shadow: inset 0 2px 4px #fffe, inset 0 -4px 4px #ffffff80,
+        inset 0 -4px 16px #ffffffb3, inset 0 4px 10px #6f6f7512;
     }
   }
 }
