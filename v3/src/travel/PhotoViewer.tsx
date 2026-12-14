@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import useHorizontalDrag from "./useHorizontalDrag";
 import styles from "./Travel.module.css";
 
 // Map the uncropped photo to the exact portion visible in the grid's object-fit: cover tile.
@@ -21,6 +22,7 @@ export function PhotoViewer({ tile, onClose }: {
   tile: HTMLImageElement;
   onClose: () => void;
 }) {
+  const drag = useHorizontalDrag();
   const dialog = useRef<HTMLDialogElement>(null);
   const rail = useRef<HTMLDivElement>(null);
   const [tiles] = useState(() => Array.from(
@@ -31,12 +33,19 @@ export function PhotoViewer({ tile, onClose }: {
   const back = useRef<HTMLButtonElement>(null);
   const dismiss = useRef(() => {});
 
+  function step(direction: number) {
+    const strip = rail.current!;
+    strip.scrollBy({
+      left: strip.clientWidth * direction,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }
+
   useLayoutEffect(() => {
     const viewer = dialog.current!;
     const strip = rail.current!;
     const button = back.current!;
     const album = tile.closest('[role="region"]')!;
-    const mobile = matchMedia("(max-width: 760px)");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     viewer.showModal();
     strip.scrollLeft = tiles.indexOf(tile) * strip.clientWidth;
@@ -100,7 +109,7 @@ export function PhotoViewer({ tile, onClose }: {
     transition(false);
     function resize() {
       stop();
-      if (!mobile.matches || closing) viewer.close();
+      if (closing) viewer.close();
     }
     window.addEventListener("resize", resize);
     return () => {
@@ -116,8 +125,7 @@ export function PhotoViewer({ tile, onClose }: {
       onKeyDown={event => {
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
         event.preventDefault();
-        const strip = rail.current!;
-        strip.scrollBy({ left: strip.clientWidth * (event.key === "ArrowLeft" ? -1 : 1) });
+        step(event.key === "ArrowLeft" ? -1 : 1);
       }}
       onPointerDown={event => event.stopPropagation()}
       onCancel={event => { event.preventDefault(); dismiss.current(); }}
@@ -126,7 +134,7 @@ export function PhotoViewer({ tile, onClose }: {
         current.closest("a")?.focus({ preventScroll: true });
         onClose();
       }}>
-      <div ref={rail} className={styles.rail} onScroll={({ currentTarget: strip }) => {
+      <div ref={rail} {...drag} className={styles.rail} onScroll={({ currentTarget: strip }) => {
         if (!strip.clientWidth) return;
         const page = Math.round(strip.scrollLeft / strip.clientWidth);
         setIndex(Math.max(0, Math.min(tiles.length - 1, page)));
@@ -145,6 +153,17 @@ export function PhotoViewer({ tile, onClose }: {
         </svg>
         Back
       </button>
+      {[-1, 1].map(direction => (
+        <button key={direction} type="button"
+          className={`${styles.step} ${direction < 0 ? styles.previous : styles.next}`}
+          aria-label={direction < 0 ? "Previous photo" : "Next photo"}
+          disabled={!tiles[index + direction]} onClick={() => step(direction)}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="m15 5-7 7 7 7" />
+          </svg>
+        </button>
+      ))}
     </dialog>
   );
 }

@@ -12,10 +12,8 @@ import {
   getPhotoId,
   getPhotoPosition,
 } from "@/galleryData";
-import { photoFramePath } from "./photoFrame";
 import styles from "./Travel.module.css";
 import usePhotoEntrance from "./usePhotoEntrance";
-import useHorizontalDrag from "./useHorizontalDrag";
 
 function Compass() {
   const rim = useId();
@@ -45,12 +43,10 @@ function PhotoPrint({
   photo,
   index,
   title,
-  frameId,
 }: {
   photo: Photo;
   index: number;
   title: string;
-  frameId: string;
 }) {
   const ref = usePhotoEntrance();
   return (
@@ -62,9 +58,6 @@ function PhotoPrint({
       rel="noreferrer"
       aria-label={`View ${title} photo ${index + 1} full size`}
     >
-      <svg className={styles.photoRim} viewBox="0 0 240 300" aria-hidden="true">
-        <use href={`#${frameId}`} />
-      </svg>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={getCloudinaryUrl(getPhotoId(photo), 800)}
@@ -76,46 +69,22 @@ function PhotoPrint({
   );
 }
 
-function PhotoStrip({ section }: { section: PhotoSection }) {
-  const frameId = useId();
-  const drag = useHorizontalDrag();
+function PhotoGrid({ section }: { section: PhotoSection }) {
   const [tile, setTile] = useState<HTMLImageElement | null>(null);
-  const grid = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    // Only the horizontal desktop strip needs its own keyboard scroll target.
-    const strip = matchMedia("(min-width: 761px)");
-    function updateTabStop() {
-      if (strip.matches) grid.current?.setAttribute("tabindex", "0");
-      else grid.current?.removeAttribute("tabindex");
-    }
-    updateTabStop();
-    strip.addEventListener("change", updateTabStop);
-    return () => strip.removeEventListener("change", updateTabStop);
-  }, []);
-
   return (
     <div
       className={styles.photoGrid}
-      ref={grid}
       role="region"
       aria-label={`${section.title} photographs`}
-      {...drag}
       onClick={event => {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
-            event.shiftKey || event.altKey || !matchMedia("(max-width: 760px)").matches) return;
+            event.shiftKey || event.altKey) return;
         const image = (event.target as Element).closest("a")?.querySelector("img");
         if (!image) return;
         event.preventDefault();
         setTile(image);
       }}
     >
-      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
-        <defs>
-          <path id={frameId} d={photoFramePath} fill="white" stroke="#dededb"
-            strokeWidth="0.7" vectorEffect="non-scaling-stroke" />
-        </defs>
-      </svg>
       {tile && <PhotoViewer tile={tile} onClose={() => setTile(null)} />}
       {section.photos.map((photo, index) => (
         <PhotoPrint
@@ -123,7 +92,6 @@ function PhotoStrip({ section }: { section: PhotoSection }) {
           photo={photo}
           index={index}
           title={section.title}
-          frameId={frameId}
         />
       ))}
     </div>
@@ -198,7 +166,7 @@ export default function Travel() {
               {section.dateRange} · {section.photos.length} photos
             </div>
           </header>
-          <PhotoStrip key={section.slug} section={section} />
+          <PhotoGrid key={section.slug} section={section} />
         </div>
       ) : (
         <>

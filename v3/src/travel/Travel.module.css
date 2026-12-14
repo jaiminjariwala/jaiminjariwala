@@ -72,98 +72,30 @@
 .sectionHeading { color: inherit; font-weight: 500 }
 .galleryDate { color: var(--muted); font-variant-numeric: tabular-nums }
 
-/* Let the prints span the page while keeping the album header aligned with the title. */
+:global(.project):has(.openAlbum)::before { content: none }
+.gallery { -webkit-tap-highlight-color: transparent }
+.gallery:not([data-keyboard]) :is(a, button, dialog):focus { outline: none }
 .photoGrid {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.75rem;
-  width: 100vw;
-  margin-inline: calc(50% - 50vw);
-  padding: 1.5625rem 2rem 2.1875rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+}
+@media (max-width: 760px) {
+  .photoGrid {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
 }
 .photoPrint {
-  position: relative;
   display: block;
-  flex: 0 0 13.75rem;
-  width: 13.75rem;
-  aspect-ratio: 4/5;
-  padding: 1.375rem 1.375rem 1.6875rem;
-  background: none;
-  transform: rotate(-2deg);
-  transition: transform 0.2s;
-  isolation: isolate;
-  -webkit-tap-highlight-color: transparent;
-  filter: blur(var(--entrance-blur, 0rem))
-    drop-shadow(0 0.0625rem 0.0625rem #00000018)
-    drop-shadow(0 0.1875rem 0.3125rem #0000000d);
-}
-.photoRim {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  overflow: visible;
-}
-.photoPrint:nth-of-type(even) {
-  transform: rotate(2deg);
-}
-@media (hover: hover) and (pointer: fine) {
-  .photoPrint:hover {
-    transform: rotate(0) translateY(-0.1875rem);
-  }
+  aspect-ratio: 3/4;
+  cursor: zoom-in;
 }
 .photoPrint img {
-  position: absolute;
-  left: 1.375rem;
-  top: 1.375rem;
   display: block;
-  width: calc(100% - 2.75rem);
-  height: calc(100% - 3.0625rem);
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-}
-.photoGrid { scrollbar-width: none }
-.photoGrid,
-.photoGrid a {
-  cursor: grab;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.photoGrid[data-dragging="true"],
-.photoGrid[data-dragging="true"] a {
-  cursor: grabbing;
-}
-.photoGrid:focus-visible {
-  outline: 0.125rem solid #2c65d0;
-  outline-offset: -0.25rem;
-}
-
-@media (max-width: 760px) {
-  :global(.project):has(.openAlbum)::before { content: none }
-  .gallery { -webkit-tap-highlight-color: transparent }
-  .gallery:not([data-keyboard]) :is(a, button, dialog):focus { outline: none }
-
-  .photoGrid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2px;
-    padding: 0;
-    overflow: visible;
-    cursor: auto;
-  }
-  .photoGrid .photoPrint {
-    width: 100%;
-    padding: 0;
-    aspect-ratio: 3/4;
-    transform: none;
-    transition: none;
-    filter: none;
-    cursor: pointer;
-  }
-  .photoRim { display: none }
-  .photoPrint img { inset: 0; width: 100%; height: 100% }
 }
 
 .compass { display: inline-block; width: 1.18em; height: 1.18em; vertical-align: -.21em }
@@ -246,3 +178,27 @@
   -webkit-tap-highlight-color: transparent;
 }
 .photoPrint img[data-viewing] { visibility: hidden }
+
+.step { display: none }
+@media (min-width: 761px) {
+  .rail { cursor: grab; user-select: none }
+  .rail[data-dragging] { cursor: grabbing; scroll-snap-type: none }
+  .step {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: calc(50% - 22px);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--muted);
+    border: 0;
+    cursor: pointer;
+  }
+  .step:hover { color: var(--ink) }
+  .step:disabled { visibility: hidden }
+  .previous { left: 12px }
+  .next { right: 12px }
+  .next svg { transform: rotate(180deg) }
+}
