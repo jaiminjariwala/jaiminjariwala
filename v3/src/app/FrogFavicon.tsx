@@ -46,6 +46,10 @@ function makeFrames(face: HTMLImageElement) {
 export function FrogFavicon() {
   const link = useRef<HTMLLinkElement>(null);
   useEffect(() => {
+    // Safari keeps the initial tab icon (WebKit 266426). Leave the PNG
+    // in place and avoid generating frames the browser won't display.
+    if (/Version\/[\d.]+.*Safari\//.test(navigator.userAgent)) return;
+
     const icon = link.current!;
     const fallback = icon.href;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
