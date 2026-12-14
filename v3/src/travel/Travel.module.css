@@ -141,6 +141,10 @@
 }
 
 @media (max-width: 760px) {
+  :global(.project):has(.openAlbum)::before { content: none }
+  .gallery { -webkit-tap-highlight-color: transparent }
+  .gallery:not([data-keyboard]) :is(a, button, dialog):focus { outline: none }
+
   .photoGrid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

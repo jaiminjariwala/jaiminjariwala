@@ -80,10 +80,24 @@ function PhotoStrip({ section }: { section: PhotoSection }) {
   const frameId = useId();
   const drag = useHorizontalDrag();
   const [tile, setTile] = useState<HTMLImageElement | null>(null);
+  const grid = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Only the horizontal desktop strip needs its own keyboard scroll target.
+    const strip = matchMedia("(min-width: 761px)");
+    function updateTabStop() {
+      if (strip.matches) grid.current?.setAttribute("tabindex", "0");
+      else grid.current?.removeAttribute("tabindex");
+    }
+    updateTabStop();
+    strip.addEventListener("change", updateTabStop);
+    return () => strip.removeEventListener("change", updateTabStop);
+  }, []);
+
   return (
     <div
       className={styles.photoGrid}
-      tabIndex={0}
+      ref={grid}
       role="region"
       aria-label={`${section.title} photographs`}
       {...drag}
@@ -120,7 +134,21 @@ export default function Travel() {
   const [slug, setSlug] = useState<string | null>(null);
   const [returningFrom, setReturningFrom] = useState<string | null>(null);
   const openedHere = useRef(false);
+  const gallery = useRef<HTMLDivElement>(null);
   const section = getSectionBySlug(slug);
+
+  // Safari can show keyboard rings when the dialog or returning folder takes focus.
+  useEffect(() => {
+    function updateInput(event: Event) {
+      gallery.current?.toggleAttribute("data-keyboard", event.type === "keydown");
+    }
+    document.addEventListener("keydown", updateInput, true);
+    document.addEventListener("pointerdown", updateInput, true);
+    return () => {
+      document.removeEventListener("keydown", updateInput, true);
+      document.removeEventListener("pointerdown", updateInput, true);
+    };
+  }, []);
 
   // Honor album bookmarks, modified clicks and browser Back/Forward.
   useEffect(() => {
@@ -142,7 +170,7 @@ export default function Travel() {
   }
 
   return (
-    <div className={styles.gallery}>
+    <div ref={gallery} className={styles.gallery}>
       {section ? (
         <div className={styles.openAlbum}>
           <Link prefetch={false}
