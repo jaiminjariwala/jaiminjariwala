@@ -149,6 +149,16 @@ a:is(:hover, :focus-visible) .detail, a.detail:is(:hover, :focus-visible) { colo
 }
 @media (max-width: 600px) {
   main { padding-block: 32px 56px }
+  .masthead .location {
+    position: absolute;
+    inset-inline-end: 0;
+    bottom: calc(100% + 16px);
+    text-align: right;
+    line-height: 18px;
+    font-size: 13px;
+  }
+  .masthead .location time { display: block }
+  .masthead .timeSeparator { display: none }
   .index section { display: block }
   .index li a, .entryLabel, .meta { padding-block: 5px }
   .comma { display: none }

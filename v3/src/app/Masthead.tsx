@@ -42,7 +42,7 @@ export function Masthead() {
           Washington D.C.
           {now && (
             <time dateTime={now.toISOString()}>
-              {" · "}{easternTime.format(now)}
+              <span className="timeSeparator"> · </span>{easternTime.format(now)}
             </time>
           )}
         </span>
