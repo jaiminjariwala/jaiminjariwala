@@ -73,14 +73,12 @@ export function ProjectHome() {
 
   return (
     <Link ref={link} href="/" className="home" aria-label="Jaimin Jariwala">
-      <span className="inkLine">
-        <span className="nameStart">Jaimin Jariwa</span>
-        <span className="nameStem">l<svg width="12" height="12" aria-hidden="true">
-          <path ref={stem} d="M6 1.53 L6 6 L6 10.47" fill="none" stroke="currentColor"
-            strokeWidth="1.19" strokeLinecap="round" strokeLinejoin="round" />
-        </svg></span>
-        <span className="nameEnd">a</span>
-      </span>
+      <span className="nameStart">Jaimin Jariwa</span>
+      <span className="nameStem">l<svg width="12" height="12" aria-hidden="true">
+        <path ref={stem} d="M6 1.53 L6 6 L6 10.47" fill="none" stroke="currentColor"
+          strokeWidth="1.19" strokeLinecap="round" strokeLinejoin="round" />
+      </svg></span>
+      <span className="nameEnd">a</span>
     </Link>
   );
 }

@@ -7,6 +7,11 @@ import { ProjectHome } from "../[slug]/ProjectHome";
 import { ClosingLine } from "./ClosingLine";
 import styles from "./Amazon.module.css";
 
+const amazonMedia = (original: string, preview: string, fallback: string) => {
+  const base = "https://res.cloudinary.com/deodbdaxc/image/upload/";
+  return { src: base + original, previewSrc: base + preview, fallbackSrc: "/images/amazon/" + fallback };
+};
+
 export const metadata = {
   title: "Amazon",
   description: "Prototyping Alexa+ Conversational Automations across four Echo devices and the Alexa mobile app, building the Echo Devices SDK, and designing Map View for Echo Show 16.",
@@ -41,9 +46,9 @@ export default function Amazon() {
         <ProjectGallery project={{
           id: "amazon",
           media: [
-            { type: "image", src: "/images/amazon/echo-show-white.png", label: "White Echo Show displaying a clock and a dog playing fetch" },
-            { type: "image", src: "/images/amazon/echo-dot.png", label: "Echo Dot with clock" },
-            { type: "image", src: "/images/amazon/routines.png", label: "Earlier Alexa Routines interface", frame: "iphone" },
+            { type: "image", ...amazonMedia("echo-show-white_l9kzj1.png", "echo-show-white-preview_jnhwy3.webp", "echo-show-white.png"), label: "White Echo Show displaying a clock and a dog playing fetch" },
+            { type: "image", ...amazonMedia("echo-dot_a7i1c3.png", "echo-dot-preview_girdtj.webp", "echo-dot.png"), label: "Echo Dot with clock" },
+            { type: "image", ...amazonMedia("routines_a9btv5.png", "routines-preview_ufwuie.webp", "routines.png"), label: "Earlier Alexa Routines interface", frame: "iphone" },
           ],
           galleries: [{
             layout: "mosaic",
@@ -129,7 +134,7 @@ export default function Amazon() {
             id: "amazon",
             media: [{
               type: "image",
-              src: "/images/amazon/alexa-home-map.webp",
+              ...amazonMedia("alexa-home-map_jz5bxa.webp", "alexa-home-map-preview_viwncb.webp", "alexa-home-map.webp"),
               label: "Echo Show 16 displaying a 3D overhead view of a home in Alexa Home Map",
               aspect: "16 / 9",
             }],

@@ -3,6 +3,7 @@ export interface ProjectMedia {
   src: string;
   label: string;
   poster?: string;
+  previewSrc?: string;
   previewStart?: number;
   previewEnd?: number;
   // Bounds in source pixels, applied only to the inline preview.

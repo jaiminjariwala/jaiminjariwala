@@ -1,4 +1,18 @@
 .gallery { margin: 40px 0 48px }
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .gallery :is(h3, .tile, figcaption):not([data-revealed]):not(:focus-visible) {
+    opacity: 0;
+    translate: 0 16px;
+    filter: blur(8px);
+  }
+  .gallery [data-revealed="initial"] {
+    --lead: calc(var(--entry-delay, 0ms) + var(--intro-offset, 0ms) + 80ms);
+  }
+  .gallery [data-revealed]:not(:focus-visible) {
+    transition: opacity .68s ease-out, translate .8s cubic-bezier(.22,.8,.25,1), filter .62s ease-out;
+    transition-delay: calc(var(--lead, 0ms) + var(--stagger, 0ms));
+  }
+}
 .gallery figcaption {
   color: rgb(0 0 0 / 40%);
   text-align: center;

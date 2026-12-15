@@ -138,7 +138,7 @@ export default function Travel() {
   }
 
   return (
-    <div ref={gallery} className={styles.gallery}>
+    <div ref={gallery} className={`${styles.gallery} albumEntrance`}>
       {section ? (
         <div className={styles.openAlbum}>
           <Link prefetch={false}

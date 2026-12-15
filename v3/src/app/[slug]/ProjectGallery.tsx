@@ -4,9 +4,40 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import type { PortfolioProject, ProjectMedia } from "@/portfolioProjects";
 import styles from "./Gallery.module.css";
 
-function GalleryImage({ item, lazy }: { item: ProjectMedia; lazy?: boolean }) {
+// Sequence visible tiles in screen order, which can differ from DOM order on mobile.
+function revealGallery(figure: HTMLElement | null) {
+  if (!figure) return;
+  const items = figure.querySelectorAll<HTMLElement>(`h3, .${styles.tile}, figcaption`);
+  if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    items.forEach(item => item.dataset.revealed = "");
+    return;
+  }
+  let initial = true;
+  let next = 0;
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting);
+    visible.sort(({ boundingClientRect: a }, { boundingClientRect: b }) => a.top - b.top || a.left - b.left);
+    const now = performance.now();
+    for (const { target } of visible) {
+      observer.unobserve(target);
+      const item = target as HTMLElement;
+      item.style.setProperty("--stagger", Math.max(0, next - now) + "ms");
+      item.dataset.revealed = initial ? "initial" : "scroll";
+      next = Math.max(next, now) + 165;
+    }
+    initial = false;
+  });
+  items.forEach(item => observer.observe(item));
+  return () => observer.disconnect();
+}
+
+function GalleryImage({ item, preview }: { item: ProjectMedia; preview?: "lazy" | "eager" }) {
+  const [failed, setFailed] = useState(false);
+  const fallback = item.fallbackSrc ?? item.src;
+  const src = failed ? fallback : (preview && item.previewSrc ? item.previewSrc : item.src);
   // eslint-disable-next-line @next/next/no-img-element
-  const image = <img src={item.src} alt={item.label} loading={lazy ? "lazy" : "eager"} />;
+  const image = <img src={src} alt={item.label} loading={preview ?? "eager"} decoding="async"
+    onError={src !== fallback ? () => setFailed(true) : undefined} />;
   return item.frame === "iphone" ? <span className={styles.iphone}>{image}</span> : image;
 }
 
@@ -69,7 +100,7 @@ function Preview({ item, paused, expand, stacked }: { item: ProjectMedia; paused
               top: `${-100 * crop.y / crop.height}%`,
             }} />
         </span> :
-        <GalleryImage item={item} lazy />}
+        <GalleryImage item={item} preview={item.previewSrc && !stacked ? "eager" : "lazy"} />}
     </button>
   );
 }
@@ -128,7 +159,7 @@ export function ProjectGallery({ project, children }: { project: Pick<PortfolioP
         const mosaic = mosaicFirst ? tiles.slice(0, -1) : hasLead ? tiles.slice(1) : tiles;
         return (
           <Fragment key={caption}>
-            <figure className={styles.gallery} data-project={project.id}>
+            <figure ref={revealGallery} className={styles.gallery} data-project={project.id}>
               {heading && <h3>{heading}</h3>}
               {stacked ? tiles : hasLead && tiles[0]}
               {!stacked && mosaic.length > 0 && (

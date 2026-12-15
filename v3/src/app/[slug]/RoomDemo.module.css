@@ -72,18 +72,79 @@
 .room > button[aria-pressed="true"]::before {
   background: radial-gradient(circle, #ffe45e 3px, #0006 4px);
 }
-.controls { position: absolute; right: 8%; bottom: 8%; display: flex; gap: 1.4cqw; font-size: clamp(12px, 3cqw, 14px) }
+.controls {
+  position: absolute;
+  right: 6%;
+  bottom: 6%;
+  display: flex;
+  gap: 1cqw;
+  font-size: clamp(10px, 2.2cqw, 11px);
+}
 .controls button {
+  position: relative;
   display: grid;
   place-items: center;
-  height: clamp(36px, 9cqw, 44px);
-  padding: 0 2.6cqw;
-  backdrop-filter: blur(14px);
+  height: clamp(26px, 6.2cqw, 31px);
+  padding: 0 min(2cqw, 10px);
+  border: 0;
+  font-weight: 600;
+  line-height: 1;
+  background: transparent;
+}
+.lens {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  filter: blur(.45px) saturate(1.15);
+}
+.controls button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(155deg, #ffffff14, transparent 40%, #ffffff0a), #100c092b;
+  box-shadow: inset 0 .5px .5px #ffffff66, inset 0 -.5px .5px #ffffff33, 0 1px 3px #0002;
+}
+/* Extend the vertical touch area without increasing the visible pill height. */
+.controls button::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 44px;
+  transform: translateY(-50%);
 }
 .controls button:last-child { padding: 0; aspect-ratio: 1 }
-.controls button[aria-pressed="true"] { background: #fffef0ea; color: #2f2419 }
+.bubble {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(155deg, #ffffff48, #ffffff15 55%, #ffffff32);
+  box-shadow: inset 0 .5px 1px #ffffff90, inset 0 -1px 2px #ffffff40, 0 3px 8px #0002;
+}
+.label {
+  z-index: 2;
+  position: relative;
+  display: flex;
+  pointer-events: none;
+  text-shadow: 0 1px 3px #000a, 0 0 6px #0006;
+}
+.controls svg { width: 15px; height: 15px }
+.controls button[aria-pressed="true"]::after { background-color: #ffffff12 }
+@media (prefers-reduced-transparency: reduce) {
+  .lens { display: none }
+  .controls button::after { background: #373330 }
+  .controls button[aria-pressed="true"]::after { background: #625c54 }
+}
 .demo figcaption { margin-top: 14px; color: #737373; text-align: center; font-size: 12px }
 @media (prefers-reduced-motion: no-preference) {
+  .label { transition: scale .18s ease, color .14s ease }
+  .controls button:active .label { scale: .95 }
   .photo[data-visible="true"] { animation: light 180ms ease-out }
   @keyframes light { from { filter: brightness(.9) } }
   .room > button::before { transition: transform .18s ease }

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const easternTime = new Intl.DateTimeFormat("en-US", {
@@ -10,6 +11,9 @@ const easternTime = new Intl.DateTimeFormat("en-US", {
 });
 
 export function Masthead() {
+  const [portrait, setPortrait] = useState(
+    "https://res.cloudinary.com/deodbdaxc/image/upload/w_108,q_auto/jaimin-portrait_sy2fbc.webp"
+  );
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -30,19 +34,24 @@ export function Masthead() {
   }, []);
 
   return (
-    <header className="masthead">
-      <h1>Jaimin Jariwala</h1>
-      <span className="location">
-        Washington D.C.
-        {now && (
-          <time dateTime={now.toISOString()}>
-            {" · "}
-            {easternTime.formatToParts(now).map(({ value }) =>
-              value === ":" ? <span key="colon" className="clockColon">:</span> : value
-            )}
-          </time>
-        )}
-      </span>
-    </header>
+    <>
+      <Image className="portrait" src={portrait} onError={() => setPortrait("/jaimin-portrait.webp")} alt="" width={36} height={36} unoptimized priority />
+      <header className="masthead">
+        <h1>Jaimin Jariwala</h1>
+        <span className="location">
+          Washington D.C.
+          {now && (
+            <time dateTime={now.toISOString()}>
+              {" · "}{easternTime.format(now)}
+            </time>
+          )}
+        </span>
+        <div className="intro">
+          <p className="detail">Software Engineer · Frontend &amp; Full Stack</p>
+          <p>I’m interested in how the way we interact with computers will change as they become more capable. Lately, I’ve been thinking about what it would feel like to have an interface take shape as we speak, and evolve as we change our minds.</p>
+          <p>I enjoy working across the stack, from the smallest details of an interaction to the distributed systems underneath.</p>
+        </div>
+      </header>
+    </>
   );
 }
