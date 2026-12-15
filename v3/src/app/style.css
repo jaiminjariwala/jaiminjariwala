@@ -51,7 +51,17 @@ main { max-width: var(--width); width: calc(100% - 48px); margin-inline: auto; p
 .masthead .intro { width: 100%; padding-bottom: 18px }
 .masthead .intro p { margin: 0 }
 .masthead .intro p + p { margin-top: 16px; line-height: 1.55; text-wrap: pretty }
-.location { color: var(--muted) }
+.masthead .location {
+  color: var(--muted);
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: calc(100% + 16px);
+  text-align: right;
+  line-height: 18px;
+  font-size: 13px;
+}
+.masthead .location time { display: block }
+.masthead .timeSeparator { display: none }
 /* The visible letters occupy the middle of the 20px header line. */
 @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
   .masthead h1, .article:not(.project) .home {
@@ -149,16 +159,6 @@ a:is(:hover, :focus-visible) .detail, a.detail:is(:hover, :focus-visible) { colo
 }
 @media (max-width: 600px) {
   main { padding-block: 32px 56px }
-  .masthead .location {
-    position: absolute;
-    inset-inline-end: 0;
-    bottom: calc(100% + 16px);
-    text-align: right;
-    line-height: 18px;
-    font-size: 13px;
-  }
-  .masthead .location time { display: block }
-  .masthead .timeSeparator { display: none }
   .index section { display: block }
   .index li a, .entryLabel, .meta { padding-block: 5px }
   .comma { display: none }
