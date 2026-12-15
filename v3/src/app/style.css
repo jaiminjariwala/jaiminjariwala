@@ -132,6 +132,8 @@ a:is(:hover, :focus-visible) .detail, a.detail:is(:hover, :focus-visible) { colo
   .index li:nth-child(4) { --row: 3 }
   .index li:nth-child(5) { --row: 4 }
   .index li:nth-child(6) { --row: 5 }
+  .index[data-returning="true"] :is(.masthead, h1, .location, p, section, h2, li),
+  .index[data-returning="true"] .masthead::after,
   .index :is(section, li, p):focus-within { animation: none }
 }
 

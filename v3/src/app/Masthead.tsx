@@ -10,6 +10,39 @@ const easternTime = new Intl.DateTimeFormat("en-US", {
   timeZoneName: "short",
 });
 
+// Run before first paint on full loads, then via the ref on client navigation.
+const visitKey = "portfolio:visited-home";
+const checkVisit = `try {
+  // Only a full homepage refresh starts a new entrance.
+  if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+    sessionStorage.removeItem("${visitKey}");
+  }
+  if (sessionStorage.getItem("${visitKey}")) document.currentScript.parentElement.dataset.returning = "true";
+} catch {}`;
+
+let visitedHome = false;
+
+function trackVisit(home: HTMLElement | null) {
+  if (!home || home.hasAttribute("data-returning")) return;
+  try {
+    visitedHome ||= !!sessionStorage.getItem(visitKey);
+    if (!visitedHome) sessionStorage.setItem(visitKey, "1");
+  } catch {
+    // In-memory tracking still covers navigation without storage.
+  }
+  home.dataset.returning = String(visitedHome);
+  visitedHome = true;
+}
+
+export function HomeIndex({ children }: { children: React.ReactNode }) {
+  return (
+    <main className="index" ref={trackVisit} suppressHydrationWarning>
+      <script dangerouslySetInnerHTML={{ __html: checkVisit }} />
+      {children}
+    </main>
+  );
+}
+
 export function Masthead() {
   const [portrait, setPortrait] = useState(
     "https://res.cloudinary.com/deodbdaxc/image/upload/w_108,q_auto/jaimin-portrait_sy2fbc.webp"

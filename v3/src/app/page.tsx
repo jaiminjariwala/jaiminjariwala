@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { portfolioProjects } from "@/portfolioProjects";
 import { AmazonMapLink, RoleHint } from "./AmazonMapLink";
-import { Masthead } from "./Masthead";
+import { HomeIndex, Masthead } from "./Masthead";
 
 type Entry = {
   name: string;
@@ -83,7 +83,7 @@ function EntryLink({ name, detail, href, fresh }: Entry) {
 
 export default function Home() {
   return (
-    <main className="index">
+    <HomeIndex>
       <Masthead />
       {groups.map(({ label, entries }) => (
         <section key={label} id={label.toLowerCase()}>
@@ -98,6 +98,6 @@ export default function Home() {
           </ul>
         </section>
       ))}
-    </main>
+    </HomeIndex>
   );
 }
