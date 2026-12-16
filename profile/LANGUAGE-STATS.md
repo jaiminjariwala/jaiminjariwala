@@ -11,6 +11,9 @@ from its official repository and checked against a pinned SHA-256 digest.
 - Common dependency, environment, build, cache, and generated-code directories are
   excluded before counting. Minified/bundled files, generated declarations, and
   sources with standard generator warnings are also excluded.
+- Standalone Raft experiment replays under `17-sharded-raft-kv/experiments/*/replay.html`
+  embed generated JSON traces. The counter skips those reports and counts the Go
+  generator and handwritten HTML pages.
 - Only source-file extensions in `language-lines.py` are counted. Documentation,
   lockfiles, data, and images are omitted. Unrecognized vendor directory names or
   unmarked generated files may require additional exclusion rules.

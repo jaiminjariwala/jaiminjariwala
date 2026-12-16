@@ -16,9 +16,13 @@ EXCLUDED = set('venv .venv env .env node_modules vendor vendors third_party thir
 EXTENSIONS = set('.ts .tsx .js .jsx .mjs .cjs .py .go .css .scss .sass .less .html .htm .vue .svelte .sql .rs .java .c .h .cpp .hpp .cc .cs .swift .kt .kts .rb .php .sh .bash .zsh .r .R .lua .ex .exs .erl .scala .dart .pl .pm .sas .ipynb'.lower().split())
 
 def eligible(path):
-    parts = pathlib.PurePosixPath(path).parts
+    source = pathlib.PurePosixPath(path)
+    # Standalone Raft replays embed the full generated event trace.
+    if source.match('17-sharded-raft-kv/experiments/*/replay.html'):
+        return False
+    parts = source.parts
     return (not any(p.lower() in EXCLUDED for p in parts)
-            and pathlib.PurePosixPath(path).suffix.lower() in EXTENSIONS
+            and source.suffix.lower() in EXTENSIONS
             and not re.search(r'(\.min\.|\.bundle\.|\.generated\.|\.g\.cs$|\.pb\.go$|\.d\.ts$)', path.lower()))
 
 def notebook_source(raw):
@@ -95,6 +99,10 @@ def main():
 if __name__ == '__main__':
     if '--test' in sys.argv:
         assert eligible('src/app.tsx')
+        assert not eligible('17-sharded-raft-kv/experiments/seed-42-1000/replay.html')
+        assert eligible('17-sharded-raft-kv/failure_replay.go')
+        assert eligible('16-distributed-systems-simulator/web/replay.html')
+        assert eligible('15-url-shortener/index.html')
         assert not eligible('foo/venv/lib/code.py')
         assert not eligible('node_modules/pkg/app.js')
         assert not eligible('dist/app.js')
