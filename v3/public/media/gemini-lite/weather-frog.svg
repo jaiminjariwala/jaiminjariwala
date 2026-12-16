@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24" viewBox="568 272 224 224">
 <title>Gemini Lite weather frog</title>
 <clipPath id="face">
-<ellipse cx="680.5" cy="402" rx="106.5" ry="89.5"/>
+<!-- Keep the upper ellipse and inset only the chin to avoid sampling the background. -->
+<path d="M574 402a106.5 89.5 0 0 1 213 0a106.5 84.5 0 0 1-213 0Z"/>
 <ellipse cx="614" cy="315" rx="38" ry="35.5"/>
 <ellipse cx="742" cy="312" rx="37" ry="34.5"/>
 </clipPath>
