@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { portfolioProjects } from "@/portfolioProjects";
-import { AmazonMapLink, RoleHint } from "./AmazonMapLink";
+import { RoleHint } from "./RoleHint";
 import { HomeIndex, Masthead } from "./Masthead";
 
 type Entry = {
@@ -62,19 +62,10 @@ function NewNote() {
 }
 
 function EntryLink({ name, detail, href, fresh }: Entry) {
-  if (href === "/amazon") {
-    return (
-      <span className="workLinks">
-        <AmazonMapLink>{name}</AmazonMapLink>
-        <span className="comma detail">, </span>
-        <Link href={href} className="detail">{detail}<RoleHint /></Link>
-      </span>
-    );
-  }
   const label = (
     <>
       {name}
-      {detail && <span className="detail"><span className="comma">, </span>{detail}</span>}
+      {detail && <span className="detail"><span className="comma">, </span>{detail}{href === "/amazon" && <RoleHint />}</span>}
       {fresh && <NewNote />}
     </>
   );

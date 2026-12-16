@@ -9,8 +9,12 @@
     --lead: calc(var(--entry-delay, 0ms) + var(--intro-offset, 0ms) + 80ms);
   }
   .gallery [data-revealed]:not(:focus-visible) {
-    transition: opacity .68s ease-out, translate .8s cubic-bezier(.22,.8,.25,1), filter .62s ease-out;
+    transition: opacity .68s ease-out, translate .8s var(--spring), filter .62s ease-out;
     transition-delay: calc(var(--lead, 0ms) + var(--stagger, 0ms));
+  }
+  /* The article waits for the last transition. Finish the lift with the fade. */
+  .gallery[data-intro] [data-revealed] {
+    transition-duration: .48s;
   }
 }
 .gallery figcaption {

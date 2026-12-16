@@ -83,8 +83,6 @@ main { max-width: var(--width); width: calc(100% - 48px); margin-inline: auto; p
 .meta, time { font-variant-numeric: tabular-nums; white-space: nowrap }
 .detail { transition: color .14s ease }
 a:is(:hover, :focus-visible) .detail, a.detail:is(:hover, :focus-visible) { color: var(--ink) }
-.workLinks { padding: 3px 6px }
-.index li .workLinks a { padding-inline: 0 }
 .child { margin-left: 16px; position: relative }
 .child::before {
   content: ""; position: absolute; top: 4px; left: -9px;
@@ -93,70 +91,83 @@ a:is(:hover, :focus-visible) .detail, a.detail:is(:hover, :focus-visible) { colo
 }
 .note { display: inline-block; margin-left: 7px; width: 29px; height: 14px; vertical-align: -.15em; transform: rotate(-5deg) }
 @keyframes indexFade { from { opacity: 0 } }
-@keyframes indexFocus { from { opacity: 0; filter: blur(6px) } }
-/* The fade finishes before the upward motion settles. */
-@keyframes indexLift {
-  from { translate: 0 16px }
-  10% { translate: 0 12.7px }
-  20% { translate: 0 7.6px }
-  30% { translate: 0 3.9px }
-  40% { translate: 0 1.9px }
-  50% { translate: 0 .9px }
-  65% { translate: 0 .3px }
-  80% { translate: 0 .09px }
-  to { translate: 0 0 }
-}
-@keyframes articleRise {
-  from { opacity: 0; translate: 0 16px }
-}
-@keyframes articleFocus {
-  from { filter: blur(8px) }
-}
+@keyframes indexFocus { from { opacity: 0; filter: blur(var(--softness, 6px)) } }
+@keyframes indexLift { from { translate: 0 var(--lift, 16px) } }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .masthead { animation: indexFade 700ms ease-out backwards, articleFocus 700ms ease-out backwards }
-  .masthead :is(h1, .location, p), .masthead::after, .index :is(h2, li) {
-    animation: indexFade 300ms ease-out backwards, indexLift 1.4s linear backwards;
+  /* One focus pass across the homepage. Each row settles independently. */
+  .index, .article { --spring: cubic-bezier(.2, .65, .25, 1) }
+  .index {
+    --softness: 8px;
+    animation: indexFocus 700ms ease-out backwards;
+  }
+  @supports (animation-timing-function: linear(0, 1)) {
+    /* Zero-bounce spring sampled at 5% intervals. */
+    .index, .article { --spring: linear(0, .0788, .2361, .403, .5509, .6711, .7638, .8329, .8832,
+      .9191, .9445, .9621, .9743, .9827, .9884, .9922, .9948, .9965, .9977, .9985, 1) }
+  }
+  .index > .portrait, .masthead :is(h1, .location, p), .masthead::after, .index :is(h2, li) {
+    animation: indexFade 300ms ease-out backwards, indexLift var(--settle, 1.4s) var(--spring) backwards;
     animation-delay: var(--beat, 0ms);
   }
-  .masthead p:nth-child(2) { --beat: 80ms }
-  .masthead p:nth-child(3) { --beat: 160ms }
-  .masthead::after { --beat: 240ms }
-  .index section { animation: indexFocus 700ms 320ms ease-out backwards }
-  .index #work { --start: 380ms }
-  .index #software { --start: 680ms }
-  .index #education { --start: 920ms }
-  .index #elsewhere { --start: 1040ms; --step: 40ms }
+  .masthead :is(h1, .detail) { --beat: 80ms }
+  .masthead p:nth-child(2) { --beat: 160ms }
+  .masthead p:nth-child(3) { --beat: 240ms }
+  .masthead::after { --beat: 320ms }
+  .index section {
+    --softness: 6px;
+    --lift: 12px;
+    --settle: 800ms;
+    animation: indexFocus 700ms 400ms ease-out backwards;
+  }
+  .index #work { --start: 400ms }
+  .index #software { --start: 700ms }
+  .index #education { --start: 940ms }
+  .index #elsewhere { --start: 1060ms; --step: 40ms }
   .index :is(h2, li) { --beat: calc(var(--start) + var(--row, 0) * var(--step, 60ms)) }
   .index li:nth-child(2) { --row: 1 }
   .index li:nth-child(3) { --row: 2 }
   .index li:nth-child(4) { --row: 3 }
   .index li:nth-child(5) { --row: 4 }
   .index li:nth-child(6) { --row: 5 }
-  .index[data-returning="true"] :is(.masthead, h1, .location, p, section, h2, li),
+  .index[data-returning="true"],
+  .index[data-returning="true"] :is(.portrait, h1, .location, p, section, h2, li),
   .index[data-returning="true"] .masthead::after,
   .index :is(section, li, p):focus-within { animation: none }
 }
 
-/* Sharpen together while each block lifts in turn. Keep fixed navigation outside
-   filtered containers and leave the rest of long articles ready to scroll. */
+/* Keep the fixed guide outside the entrance filters. */
 @media screen and (prefers-reduced-motion: no-preference) {
   .article > .home,
-  .article > article > .title,
-  .article > article > .albumEntrance,
-  .article :is(article, article > div:has(> .links)) > :is(p, .links, section):nth-child(-n+8) {
-    animation: articleFocus .55s ease-out backwards,
-      articleRise .62s cubic-bezier(.22,.8,.25,1) calc(var(--entry-delay, 0ms) + var(--intro-offset, 0ms)) backwards;
+  .article > article > :is(.title, .albumEntrance, .officePhoto),
+  .article :is(article, article > div:has(> .links)) > :is(p, .links, section):nth-child(-n+8),
+  .article > article > [data-intro] ~ section {
+    --softness: 8px;
+    --beat: var(--after-gallery, calc(var(--entry-delay, 0ms) + var(--intro-offset, 0ms)));
+    animation: indexFocus 700ms ease-out var(--beat) backwards,
+      indexLift 1.4s var(--spring) var(--beat) backwards;
   }
-  .article > article > .albumEntrance { --entry-delay: 100ms }
-  .article > article > div:has(> .links) { --intro-offset: 100ms }
-  .article :is(article, article > div:has(> .links)) > :is(p, .links, section, figure) {
-    &:nth-child(2) { --entry-delay: 100ms }
-    &:nth-child(3) { --entry-delay: 200ms }
-    &:nth-child(4) { --entry-delay: 300ms }
-    &:nth-child(5) { --entry-delay: 400ms }
-    &:nth-child(6) { --entry-delay: 500ms }
-    &:nth-child(7) { --entry-delay: 600ms }
-    &:nth-child(8) { --entry-delay: 700ms }
+  .article > article > div:has(> .links) { --intro-offset: 80ms }
+  .article :is(article, article > div:has(> .links)) > :is(p, .links, section, figure, .albumEntrance, .officePhoto) {
+    &:nth-child(2) { --entry-delay: 80ms }
+    &:nth-child(3) { --entry-delay: 160ms }
+    &:nth-child(4) { --entry-delay: 240ms }
+    &:nth-child(5) { --entry-delay: 320ms }
+    &:nth-child(6) { --entry-delay: 400ms }
+    &:nth-child(7) { --entry-delay: 480ms }
+    &:nth-child(8) { --entry-delay: 560ms }
+  }
+  .article > article > [data-intro] ~ section {
+    --after-gallery: 0ms;
+    &:nth-of-type(2) { --after-gallery: 80ms }
+    &:nth-of-type(3) { --after-gallery: 160ms }
+    &:nth-of-type(4) { --after-gallery: 240ms }
+  }
+  @media (scripting: enabled) {
+    .article > article > [data-intro]:not([data-complete]) ~ :is(section, figure):not(:target, :focus-within) {
+      animation: none;
+      opacity: 0;
+      pointer-events: none;
+    }
   }
 }
 @media (max-width: 600px) {
@@ -165,9 +176,6 @@ a:is(:hover, :focus-visible) .detail, a.detail:is(:hover, :focus-visible) { colo
   .index li a, .entryLabel, .meta { padding-block: 5px }
   .comma { display: none }
   .detail { display: block }
-  .workLinks { padding-block: 5px }
-  .workLinks .comma { display: none }
-  .index li .workLinks a { display: block; width: fit-content; padding: 0 }
   #software .detail::first-letter { text-transform: uppercase }
   .note { display: none }
   .child::before { top: 6px }
@@ -182,6 +190,16 @@ a:is(:hover, :focus-visible) .detail, a.detail:is(:hover, :focus-visible) { colo
 .title { gap: 12px }
 .title .meta { padding: 0 }
 .home { position: absolute; top: var(--header-top); right: calc(100% + 64px); white-space: nowrap }
+.officePhoto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center bottom;
+  border-radius: 12px;
+  margin-top: 24px;
+}
 .article p, .article section { margin-top: 24px }
 .article h2 + p { margin-top: 6px }
 .links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px }
@@ -241,7 +259,7 @@ a:is(:hover, :focus-visible) .detail, a.detail:is(:hover, :focus-visible) { colo
   .meta { font-size: 13px }
 }
 
-.workLinks .detail[href] { position: relative }
+.index .detail:has(.roleHint) { position: relative }
 .roleHint {
   position: absolute;
   top: 68%;

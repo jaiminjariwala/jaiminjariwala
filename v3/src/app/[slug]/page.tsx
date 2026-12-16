@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { getCloudinaryUrl } from "@/galleryData";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { portfolioProjects } from "@/portfolioProjects";
@@ -62,6 +64,11 @@ export default async function Article({ params }: Props) {
             <p>{article.role.role}<br />
               <span className="detail">{article.role.location}</span>
             </p>
+            {slug === "logicwind" && (
+              <Image className="officePhoto" alt="Logicwind office in Surat"
+                src={getCloudinaryUrl("logicwind_company_experience_image_erwixu", 1100)}
+                width={1100} height={1100} unoptimized priority />
+            )}
             {article.role.details.map((text) => (
               <section key={text}>
                 <p>{text}</p>

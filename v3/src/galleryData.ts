@@ -27,41 +27,47 @@ export const getPhotoId = (photo:Photo) =>
 export const getPhotoPosition = (photo:Photo) =>
   typeof photo === "string" ? "center" : photo.position ?? "center";
 
+export const seattleInternship = {
+  bottle: "IMG_2580_ksyjm5",
+  desk: "IMG_2295_zdut4x",
+};
+
 export const photoSections:PhotoSection[] = [
   {
     slug: "seattle",
     title: "Seattle",
     dateRange: "May 2026 to Present",
     photos: [
-      "IMG_2743_cesazy",
+      seattleInternship.desk,
+      "spheres_abcxfl",
       "IMG_2752_xgckrw",
       "IMG_2738_fjs95p",
       "IMG_2737_yneinm",
       "IMG_2593_cegsge",
-      "IMG_2670_egohiu",
       "IMG_2582_zcf1lh",
       "IMG_2591_ithkqf",
-      "IMG_2589_nhogym",
       "IMG_2425_dojw1e",
-      "IMG_2580_ksyjm5",
+      seattleInternship.bottle,
       "IMG_2439_khosai",
       "IMG_2423_yl4xnw",
       "IMG_2406_wb7lzn",
       "IMG_2422_up19z2",
       "IMG_2409_id3xjd",
+      "IMG_2743_cesazy",
       "IMG_2416_q2ki12",
       "IMG_2418_slxdjy",
       "IMG_2376_ckmmkb",
       "IMG_2403_zwiyyj",
       "IMG_2344_ahjmik",
       "IMG_2327_diciwl",
+      "IMG_2670_egohiu",
       "IMG_2324_upco7s",
       "IMG_2341_sqcof1",
       "IMG_2281_sr9vbo",
-      "IMG_2295_zdut4x",
       "IMG_2265_vgygoq",
       "IMG_2235_vywfwu",
       "IMG_2259_msktoi",
+      "IMG_2589_nhogym",
       "IMG_2225_sfomuz",
       "IMG_2233_yrwoin",
       "IMG_2222_yyomzj",

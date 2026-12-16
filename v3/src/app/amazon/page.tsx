@@ -1,3 +1,6 @@
+import Image from "next/image";
+import Link from "next/link";
+import { getCloudinaryUrl, seattleInternship } from "@/galleryData";
 import { HeadingCurve } from "../HeadingCurve";
 import { DrawStroke } from "../DrawStroke";
 import { Highlight } from "../Highlight";
@@ -43,7 +46,7 @@ export default function Amazon() {
           using a sanctioned AWS account, cutting setup time from over two days
           to about 90 seconds.
         </p>
-        <ProjectGallery project={{
+        <ProjectGallery intro project={{
           id: "amazon",
           media: [
             { type: "image", ...amazonMedia("echo-show-white_l9kzj1.png", "echo-show-white-preview_jnhwy3.webp", "echo-show-white.png"), label: "White Echo Show displaying a clock and a dog playing fetch" },
@@ -161,6 +164,14 @@ export default function Amazon() {
           </p>
           <ClosingLine>I received an incline at the end of my internship.</ClosingLine>
         </section>
+
+        <figure className={styles.seattle}>
+          <div>
+            <Image src={getCloudinaryUrl(seattleInternship.desk, 800)} alt="My desk overlooking downtown Seattle" width={800} height={600} unoptimized />
+            <Image src={getCloudinaryUrl(seattleInternship.bottle, 480)} alt="My water bottle with GW, Amazon and Alexa stickers" width={480} height={640} unoptimized />
+          </div>
+          <figcaption>Summer 2026 · <Link className="inkLine" href="/travel#seattle">View the Seattle album</Link></figcaption>
+        </figure>
 
         <ArticleGuide sections={[
           ["top", "Amazon"], ["automations", "Conversational Automations"],

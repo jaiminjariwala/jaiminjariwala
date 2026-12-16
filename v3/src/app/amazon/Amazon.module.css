@@ -93,3 +93,13 @@
   from { opacity: 0; filter: blur(3px) }
   to { opacity: 1; filter: none }
 }
+
+.seattle { margin-top: 32px }
+.seattle > div {
+  display: grid;
+  grid-template-columns: 16fr 9fr;
+  gap: 6px;
+}
+.seattle img { display: block; width: 100%; height: auto; border-radius: 9px }
+.seattle figcaption { margin-top: 12px; text-align: center; font-size: 13px }
+.seattle a { color: var(--ink) }

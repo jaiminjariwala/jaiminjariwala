@@ -4,14 +4,45 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import type { PortfolioProject, ProjectMedia } from "@/portfolioProjects";
 import styles from "./Gallery.module.css";
 
+// The opening photos are eager. Start them together even when the caption
+// is below the fold, so the rest of the article never depends on scrolling.
+function revealIntro(figure: HTMLElement, items: NodeListOf<HTMLElement>) {
+  let cancelled = false;
+  let started = false;
+  function start() {
+    if (cancelled || started) return;
+    started = true;
+    clearTimeout(timeout);
+    // Establish the hidden state even when all images were cached.
+    figure.getBoundingClientRect();
+    items.forEach((item, index) => {
+      item.style.setProperty("--stagger", index * 120 + "ms");
+      item.dataset.revealed = "initial";
+    });
+    const transitions = Array.from(items).flatMap(item => item.getAnimations());
+    Promise.allSettled(transitions.map(animation => animation.finished)).then(() => {
+      if (!cancelled) figure.dataset.complete = "";
+    });
+  }
+  // A stalled image must not block reading the article.
+  const timeout = window.setTimeout(start, 1200);
+  Promise.allSettled(Array.from(figure.querySelectorAll("img"), image => image.decode())).then(start);
+  return () => {
+    cancelled = true;
+    clearTimeout(timeout);
+  };
+}
+
 // Sequence visible tiles in screen order, which can differ from DOM order on mobile.
 function revealGallery(figure: HTMLElement | null) {
   if (!figure) return;
   const items = figure.querySelectorAll<HTMLElement>(`h3, .${styles.tile}, figcaption`);
   if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) {
     items.forEach(item => item.dataset.revealed = "");
+    figure.dataset.complete = "";
     return;
   }
+  if (figure.hasAttribute("data-intro")) return revealIntro(figure, items);
   let initial = true;
   let next = 0;
   const observer = new IntersectionObserver(entries => {
@@ -143,7 +174,7 @@ function Viewer({ selection: { item, time }, projectId, close }: { projectId: st
   );
 }
 
-export function ProjectGallery({ project, children }: { project: Pick<PortfolioProject, "id" | "media" | "galleries">; children?: ReactNode }) {
+export function ProjectGallery({ project, children, intro }: { intro?: boolean; project: Pick<PortfolioProject, "id" | "media" | "galleries">; children?: ReactNode }) {
   const [selection, select] = useState<Selection | null>(null);
   return (
     <>
@@ -159,7 +190,7 @@ export function ProjectGallery({ project, children }: { project: Pick<PortfolioP
         const mosaic = mosaicFirst ? tiles.slice(0, -1) : hasLead ? tiles.slice(1) : tiles;
         return (
           <Fragment key={caption}>
-            <figure ref={revealGallery} className={styles.gallery} data-project={project.id}>
+            <figure ref={revealGallery} data-intro={intro || undefined} className={styles.gallery} data-project={project.id}>
               {heading && <h3>{heading}</h3>}
               {stacked ? tiles : hasLead && tiles[0]}
               {!stacked && mosaic.length > 0 && (
