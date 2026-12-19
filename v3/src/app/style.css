@@ -20,14 +20,12 @@ body {
 h1, h2 { font: inherit }
 ul { list-style: none }
 a { color: inherit; text-decoration: none }
-/* Share the hand-drawn stroke between the homepage divider and text links. */
-.masthead::after, .inkLine, .article :is(p, li, .links, dialog) a {
+/* Hand-drawn underline for text links. */
+.inkLine, .article :is(p, li, .links, dialog) a {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 7' preserveAspectRatio='none'%3E%3Cpath d='M2 4 Q20 2.5 40 3.3 T80 3 Q110 4.7 140 3.6 T200 3.8 Q230 2.6 255 3.8 T300 3.3 Q330 4.7 360 3.4 T398 3.8' fill='none' stroke='%23e5e5e5' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
   background-size: 100% .35em;
   background-position: left bottom;
   background-repeat: no-repeat;
-}
-.inkLine, .article :is(p, li, .links, dialog) a {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   padding-bottom: .22em;
@@ -45,10 +43,10 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
 h2, time, .meta, .detail, figcaption { color: var(--muted) }
 main { max-width: var(--width); width: calc(100% - 48px); margin-inline: auto; padding-block: 80px }
 .masthead, .title { position: relative; display: flex; justify-content: space-between }
-.masthead { margin-bottom: 40px; flex-wrap: wrap; gap: 2px 12px }
+.masthead { margin-bottom: 48px; flex-wrap: wrap; gap: 2px 12px }
 .index > .portrait { display: block; border-radius: 50%; margin-bottom: 16px }
 .masthead h1 { font-weight: 550 }
-.masthead .intro { width: 100%; padding-bottom: 18px }
+.masthead .intro { width: 100% }
 .masthead .intro p { margin: 0 }
 .masthead .intro p + p { margin-top: 16px; line-height: 1.55; text-wrap: pretty }
 .masthead .location {
@@ -73,7 +71,6 @@ main { max-width: var(--width); width: calc(100% - 48px); margin-inline: auto; p
     -webkit-text-fill-color: currentColor;
   }
 }
-.masthead::after { content: ""; position: absolute; inset-inline: 0; bottom: -7px; height: .35em }
 .index section { display: grid; grid-template-columns: 96px minmax(0, 1fr) }
 .index section + section { margin-top: 24px }
 .index ul { margin-inline: -6px }
@@ -105,14 +102,13 @@ a:is(:hover, :focus-visible) .detail, a.detail:is(:hover, :focus-visible) { colo
     .index, .article { --spring: linear(0, .0788, .2361, .403, .5509, .6711, .7638, .8329, .8832,
       .9191, .9445, .9621, .9743, .9827, .9884, .9922, .9948, .9965, .9977, .9985, 1) }
   }
-  .index > .portrait, .masthead :is(h1, .location, p), .masthead::after, .index :is(h2, li) {
+  .index > .portrait, .masthead :is(h1, .location, p), .index :is(h2, li) {
     animation: indexFade 300ms ease-out backwards, indexLift var(--settle, 1.4s) var(--spring) backwards;
     animation-delay: var(--beat, 0ms);
   }
   .masthead :is(h1, .detail) { --beat: 80ms }
   .masthead p:nth-child(2) { --beat: 160ms }
   .masthead p:nth-child(3) { --beat: 240ms }
-  .masthead::after { --beat: 320ms }
   .index section {
     --softness: 6px;
     --lift: 12px;
@@ -131,7 +127,6 @@ a:is(:hover, :focus-visible) .detail, a.detail:is(:hover, :focus-visible) { colo
   .index li:nth-child(6) { --row: 5 }
   .index[data-returning="true"],
   .index[data-returning="true"] :is(.portrait, h1, .location, p, section, h2, li),
-  .index[data-returning="true"] .masthead::after,
   .index :is(section, li, p):focus-within { animation: none }
 }
 
