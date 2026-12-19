@@ -97,7 +97,14 @@ if(require.main===module&&process.argv.includes('--test')) {
   assert.ok(charts.languages({'A&B':10}).includes('A&amp;B 100.00%'));
   assert.ok(charts.languages({Go:10}).includes('fill:#24292f'));
   assert.ok(charts.languages({Go:10},'dark').includes('fill:#e6edf3'));
-  for(const theme of ['light','dark'])assert.ok(!charts.languages({Go:10},theme).includes('prefers-color-scheme'));
+  for (const theme of ['light', 'dark']) {
+    const svg = charts.languages({Swift: 1, Go: 3, TypeScript: 2, Other: 1}, theme);
+    assert.ok(!svg.includes('prefers-color-scheme'));
+    const expected = ['#00ADD8', '#3178c6', '#F05138', '#ededed'];
+    const fills = pattern => Array.from(svg.matchAll(pattern), match => match[1]);
+    assert.deepEqual(fills(/<rect clip-path=[^>]* fill="([^"]+)"/g), expected);
+    assert.deepEqual(fills(/<circle [^>]* fill="([^"]+)"/g), expected);
+  }
   const block=readmeBlock({'profile/assets/most-used-languages.svg':'light','profile/assets/most-used-languages-dark.svg':'dark'});
   assert.ok(block.includes('#gh-light-mode-only'));assert.ok(block.includes('#gh-dark-mode-only'));
   assert.ok(!block.includes('commit-activity.svg'));
