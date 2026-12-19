@@ -69,7 +69,7 @@
   padding: 6px 12px;
   color: #212832;
 }
-.controls button:first-of-type { background: #1b2636; color: white }
+.controls button:first-of-type { background: #1767bd; color: white }
 .controls button:disabled { opacity: .55; cursor: default }
 .controls button:enabled:hover { background: #1767bd; color: white }
 .demo figcaption { color: #505866; min-height: 4.3em; padding: 0 4% 12px }

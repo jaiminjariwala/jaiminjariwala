@@ -21,8 +21,11 @@ export function RaftCluster() {
         </svg>
         <div className={styles.controller}>Go controller</div>
         <svg viewBox="0 0 480 52" width="100%" aria-hidden="true">
-          <path strokeDasharray="4 5" stroke="#a4acb5" d="M240 16H131Q120 16 120 27V49m-5-6 5 7 5-7"/>
-          <path className={styles.route} d="M240 0V8Q240 16 250 16H349Q360 16 360 27V49m-5-6 5 7 5-7"/>
+          <g stroke="#a4acb5">
+            <path strokeDasharray="4 5" d="M120 50V27Q120 16 131 16H240" />
+            <path d="M115 43l5 7 5-7" />
+          </g>
+          <path className={styles.route} d="M240 0V8Q240 16 250 16H349Q360 16 360 27V50M355 43l5 7 5-7" />
           <text x="302" y="39">gRPC</text>
         </svg>
         <div className={styles.shards}>
