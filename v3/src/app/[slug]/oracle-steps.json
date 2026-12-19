@@ -1,0 +1,68 @@
+[
+  {
+    "file": "01-instance",
+    "group": "Machine",
+    "title": "One machine in Ashburn",
+    "caption": "I chose an Always Free virtual machine for the demo. The Instances page shows raft-demo running in US East."
+  },
+  {
+    "file": "02-details",
+    "group": "Machine",
+    "title": "One shared host",
+    "caption": "I used availability domain AD-2. All six servers in a visitor’s database run as programs on this host, so they share its memory and network connection."
+  },
+  {
+    "file": "03-shape",
+    "group": "Machine",
+    "title": "A 1 GB memory budget",
+    "caption": "I installed Ubuntu 24.04 on VM.Standard.E2.1.Micro. I limited the guest service to 360 MiB to leave room for the operating system, Caddy and my private database."
+  },
+  {
+    "file": "04-boot-disk",
+    "group": "Machine",
+    "title": "Permanent and temporary files",
+    "caption": "I put Ubuntu, the app and my private database on the 50 GB boot disk. I kept visitor files in temporary storage backed by memory."
+  },
+  {
+    "file": "05-network",
+    "group": "Network",
+    "title": "The machine’s network connection",
+    "caption": "I attached a virtual network card to the raft-ssh subnet. Browsers reach the machine at its public address. My gateway then picks the correct visitor database."
+  },
+  {
+    "file": "06-subnet",
+    "group": "Network",
+    "title": "A subnet for the demo",
+    "caption": "I created raft-ssh inside the raft-demo network. Its address range tells Oracle which addresses belong to this part of the network."
+  },
+  {
+    "file": "07-internet-route",
+    "group": "Network",
+    "title": "A route back to visitors",
+    "caption": "I sent traffic for 0.0.0.0/0 through the raft-internet gateway. That gives replies a path back to browsers outside Oracle."
+  },
+  {
+    "file": "08-security-list",
+    "group": "Access",
+    "title": "Finding the right rules",
+    "caption": "I checked which security list was attached to the subnet before changing it. Editing a list on a different subnet wouldn’t affect this machine."
+  },
+  {
+    "file": "09-before-https",
+    "group": "Access",
+    "title": "My original private connection",
+    "caption": "I initially allowed only my own address to reach port 22. I used SSH and a private key to manage the machine. Visitors couldn’t open the website yet."
+  },
+  {
+    "file": "10-https-rule",
+    "group": "Access",
+    "title": "Opening the website",
+    "caption": "I selected TCP port 443 for HTTPS and 0.0.0.0/0 for all IPv4 addresses. I took this screenshot before saving the new rule."
+  },
+  {
+    "file": "11-firewall",
+    "group": "Access",
+    "title": "Checking the saved rules",
+    "caption": "I confirmed that anyone could reach the website on port 443 while port 22 still allowed just one address. I left the database ports closed to the public."
+  }
+]

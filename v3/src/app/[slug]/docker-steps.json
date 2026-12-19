@@ -1,0 +1,44 @@
+[
+  {
+    "file": "01-trial",
+    "group": "Container",
+    "title": "A fresh container for each run",
+    "caption": "I started this run with three visitors. Docker Desktop lists one container with no published ports. The totals above it include everything running in Docker."
+  },
+  {
+    "file": "02-sessions",
+    "group": "Databases",
+    "title": "Three separate folders",
+    "caption": "I opened the temporary directory and found one guest folder per visitor. All three databases ran inside the same container."
+  },
+  {
+    "file": "03-shards",
+    "group": "Databases",
+    "title": "Two shards per visitor",
+    "caption": "In my second run with three visitors, I opened one guest folder. I split its keys between shard-1 and shard-2."
+  },
+  {
+    "file": "04-servers",
+    "group": "Databases",
+    "title": "Six replicas in one database",
+    "caption": "I expanded both shards to check all six server folders. Each group of three elects its own leader."
+  },
+  {
+    "file": "05-stats",
+    "group": "Memory",
+    "title": "Memory with four visitors",
+    "caption": "I saw 228.4 MB in use when I took this screenshot. In the table I report the highest reading across both runs."
+  },
+  {
+    "file": "06-workload",
+    "group": "5 visitors",
+    "title": "A 30-second run",
+    "caption": "I checked the visitor count, duration and code revision in Docker’s Inspect view. I raised the session limit for the local test only."
+  },
+  {
+    "file": "07-five",
+    "group": "5 visitors",
+    "title": "All five databases started",
+    "caption": "I counted five guest folders. In round 13 of this run, one visitor lost contact with a replica. The first 12 reads for that visitor passed."
+  }
+]

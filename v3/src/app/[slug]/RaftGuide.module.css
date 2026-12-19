@@ -1,0 +1,182 @@
+.figure > a {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.screenshot {
+  border-radius: 6px;
+  outline: 1px solid #1e2d39;
+  outline-offset: -1px;
+}
+
+.figure figcaption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 10px;
+  color: #696969;
+  font-size: 12px;
+}
+
+.figure figcaption a {
+  margin-left: auto;
+  white-space: nowrap;
+  color: #454545;
+}
+
+.figure figcaption a:hover, .more summary:hover { color: #1767bd }
+
+.more {
+  margin-top: 22px;
+  border-block: 1px solid #00000010;
+}
+.more + .more { border-top: 0; margin-top: 0 }
+.more summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  padding-block: 13px;
+  list-style: none;
+}
+.more summary::-webkit-details-marker { display: none }
+.more summary::after {
+  content: "";
+  flex: 0 0 12px;
+  height: 12px;
+  color: #737373;
+  background: linear-gradient(currentColor 0 0) center / 100% 1px no-repeat,
+              linear-gradient(currentColor 0 0) center / 1px 100% no-repeat;
+}
+.more[open] summary::after { background-size: 100% 1px, 1px 0 }
+.more[open] { padding-bottom: 20px }
+.more summary + p { margin-top: 0 }
+.more p, .reader figcaption {
+  color: #565b61;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.reader { margin-top: 26px }
+.screen {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #1e2d39;
+  border-radius: 6px;
+  background: white;
+  cursor: zoom-in;
+  touch-action: pan-y pinch-zoom;
+}
+.screen:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px }
+.screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: white }
+.screen img[data-pending] { opacity: 0 }
+.screen[data-folder="oracle"] { aspect-ratio: 1250 / 890 }
+.screen[data-folder="docker"] { aspect-ratio: 3378 / 2036 }
+.reader figcaption {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 5px 12px;
+}
+.title {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+  text-wrap: balance;
+}
+.caption { grid-column: 1 / -1 }
+.controls {
+  display: flex;
+  align-items: center;
+  margin-block: -7px;
+  margin-right: -9px;
+}
+.controls button, .count {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  border-radius: 20px;
+}
+.controls button {
+  width: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #414141;
+  cursor: pointer;
+}
+.controls button[aria-disabled="true"] { color: #c5c5c5; cursor: default }
+.controls svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.count {
+  position: relative;
+  min-width: 46px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #64676c;
+}
+.count select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+.count:has(:focus-visible), .controls button:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .controls button[aria-disabled="false"]:hover, .count:hover {
+    background: #0000000a;
+    color: var(--ink);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .screen img + img:not([data-pending]) { animation: reveal .2s ease-out }
+  .controls button, .count, .more summary { transition: color .16s, background-color .16s }
+}
+@keyframes reveal { from { opacity: 0 } }
+@media (max-width: 480px) {
+  .figure figcaption { gap: 3px 12px }
+  .figure figcaption a { margin-left: 0 }
+  .controls { margin-block: -10px; margin-right: -12px }
+  .controls button, .count { height: 40px }
+  .controls button { width: 40px }
+}
+
+.results {
+  width: 100%;
+  margin-block: 24px 8px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-size: 14px;
+}
+.results th, .results td {
+  padding: 11px 6px;
+  border-bottom: 1px solid #e7e9ec;
+  font-weight: normal;
+}
+.results thead { color: #606673; font-size: 12px }
+.results th:first-child { padding-left: 0; text-align: left }
+.results :is(td, th):last-child { padding-right: 0 }
+.results .current { font-weight: var(--weight-medium); color: #1767bd }
+.results .current :is(td, th) { font-weight: inherit }
+.note { color: #626a72; font-size: 13px; line-height: 1.55 }
+@media (max-width: 520px) {
+  .results { font-size: 12px }
+  .results thead { font-size: 11px }
+  .results th, .results td { padding: 9px 2px }
+}
