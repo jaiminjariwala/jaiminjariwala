@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Minified static export built in the Raft project.
+    "public/raft-concepts/lessons.js",
   ]),
 ]);
 
