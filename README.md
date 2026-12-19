@@ -38,8 +38,8 @@
 <br />
 
 <div align="center">
-  <a href="profile/assets/tech-stack/skills-grid.svg?v=c5b67fe4416e#gh-light-mode-only"><img src="profile/assets/tech-stack/skills-grid.svg?v=c5b67fe4416e#gh-light-mode-only" width="100%" alt="TypeScript, Python, Go, Swift, JavaScript; React.js, Next.js, React Native; HTML5, CSS3, Tailwind CSS; Node.js, Express, REST APIs, GraphQL, Kafka; MongoDB, Redis, Supabase, PostgreSQL; AWS, Docker, Kubernetes, CI/CD, Linux" /></a>
-  <a href="profile/assets/tech-stack/skills-grid-dark.svg?v=f5221dd1c5d0#gh-dark-mode-only"><img src="profile/assets/tech-stack/skills-grid-dark.svg?v=f5221dd1c5d0#gh-dark-mode-only" width="100%" alt="TypeScript, Python, Go, Swift, JavaScript; React.js, Next.js, React Native; HTML5, CSS3, Tailwind CSS; Node.js, Express, REST APIs, GraphQL, Kafka; MongoDB, Redis, Supabase, PostgreSQL; AWS, Docker, Kubernetes, CI/CD, Linux" /></a>
+  <a href="https://raw.githubusercontent.com/jaiminjariwala/jaiminjariwala/92dda85c141760e4e5dc47b5e2a76978c6b3fc0f/profile/assets/tech-stack/skills-grid.svg#gh-light-mode-only"><img src="https://raw.githubusercontent.com/jaiminjariwala/jaiminjariwala/92dda85c141760e4e5dc47b5e2a76978c6b3fc0f/profile/assets/tech-stack/skills-grid.svg#gh-light-mode-only" width="100%" alt="TypeScript, Python, Go, Swift, JavaScript; React.js, Next.js, React Native; HTML5, CSS3, Tailwind CSS; Node.js, Express, REST APIs, GraphQL, Kafka; MongoDB, Redis, Supabase, PostgreSQL; AWS, Oracle Cloud, Docker, Kubernetes, CI/CD, Linux" /></a>
+  <a href="https://raw.githubusercontent.com/jaiminjariwala/jaiminjariwala/92dda85c141760e4e5dc47b5e2a76978c6b3fc0f/profile/assets/tech-stack/skills-grid-dark.svg#gh-dark-mode-only"><img src="https://raw.githubusercontent.com/jaiminjariwala/jaiminjariwala/92dda85c141760e4e5dc47b5e2a76978c6b3fc0f/profile/assets/tech-stack/skills-grid-dark.svg#gh-dark-mode-only" width="100%" alt="TypeScript, Python, Go, Swift, JavaScript; React.js, Next.js, React Native; HTML5, CSS3, Tailwind CSS; Node.js, Express, REST APIs, GraphQL, Kafka; MongoDB, Redis, Supabase, PostgreSQL; AWS, Oracle Cloud, Docker, Kubernetes, CI/CD, Linux" /></a>
 </div>
 
 <!-- commit-activity:start -->
