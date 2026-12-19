@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getCloudinaryUrl, seattleInternship } from "@/galleryData";
 import { HeadingCurve } from "../HeadingCurve";
-import { DrawStroke } from "../DrawStroke";
+import { ShortArrow } from "../DrawStroke";
 import { Highlight } from "../Highlight";
 import { ArticleGuide } from "../[slug]/ArticleGuide";
 import { ProjectGallery } from "../[slug]/ProjectGallery";
@@ -116,8 +116,7 @@ export default function Amazon() {
             <dt>Cloud setup</dt>
             <dd>
               Over two days
-              <DrawStroke className={styles.arrow} viewBox="0 0 22 14" role="img" aria-label="reduced to"
-                duration={320} strokes={["M2 7.5Q10 6.5 20 7", "M14 1.5 20 7l-6.5 5.5"]} />
+              <ShortArrow className={styles.arrow} label="reduced to" />
               <strong>about 90 seconds</strong>
             </dd>
             <dt>Deployment errors</dt>
