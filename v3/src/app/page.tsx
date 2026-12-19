@@ -30,7 +30,7 @@ const groups: { label: string; entries: Entry[] }[] = [
       detail: summary,
       meta: month,
       href: "/" + id,
-      fresh: id === "gemini-lite",
+      fresh: id === "sharded-raft-kv",
     })),
   },
   {
@@ -48,7 +48,6 @@ const groups: { label: string; entries: Entry[] }[] = [
       { name: "Email", detail: "jaiminjariwala5@icloud.com", href: "mailto:jaiminjariwala5@icloud.com" },
       { name: "Résumé", detail: "PDF", href: "/JAIMIN_RESUME.pdf" },
       { name: "Travel", detail: "my photo albums", href: "/travel" },
-      { name: "Previous portfolio (v2)", href: "https://jaiminjariwala-v2.vercel.app/" },
     ],
   },
 ];
