@@ -13,7 +13,18 @@ export function RaftArticle({ project }: { project: PortfolioProject }) {
   return (
     <div className={styles.story}>
       <p className={styles.lead}>I built a distributed key-value database in Go to answer one question. <Highlight>If the server that saved a row goes offline, can I still read it?</Highlight></p>
-      <nav className="links" aria-label="Project links"><a href={repo}>GitHub</a></nav>
+      <nav className="links" aria-label="Project links"><a href="https://raft.193-122-230-228.sslip.io/">Try the live demo</a><a href={repo}>GitHub</a></nav>
+
+      <section id="flow" className={styles.intro}>
+        <h2 className={styles.parentHeading}><HeadingCurve />How the demo works</h2>
+        <p>Open the demo and you get your own two shards for ten minutes. Try deleting a key or stopping a leader. Other visitors keep their own data and servers.</p>
+        <FlowDiagram name="routing" description="Caddy accepts HTTPS requests on one Oracle VM. Each browser session gets a separate Go controller and six replicas. Key 102 goes to Shard 1 and key 101 goes to Shard 2. Only the selected shard needs to confirm a write." />
+        <p>Caddy receives the encrypted request on one Oracle Cloud VM. A session cookie tells the gateway which cluster is yours. Each write takes just one of the two paths shown here.</p>
+        <nav className={styles.sources} aria-label="Demo source">
+          <a className="inkLine" href={source + "deploy/oracle/guest/main.go"}>Session isolation</a>
+          <a className="inkLine" href={source + "deploy/oracle/public/Caddyfile"}>HTTPS</a>
+        </nav>
+      </section>
 
       <section id="architecture" className={styles.intro}>
         <h2 className={styles.parentHeading}><HeadingCurve />How does a key find its server?</h2>
@@ -65,7 +76,7 @@ export function RaftArticle({ project }: { project: PortfolioProject }) {
         </nav>
       </section>
       <ArticleGuide sections={[
-        ["top", "Sharded Raft KV"], ["architecture", "System architecture"], ["console", "Watching the cluster"],
+        ["top", "Sharded Raft KV"], ["flow", "Request flow"], ["architecture", "System architecture"], ["console", "Watching the cluster"],
         ["writes", "Following a write"], ["recovery", "Retries and recovery"], ["testing", "Testing the database"],
       ]} />
     </div>

@@ -4,6 +4,7 @@ import tracks from "./flowTracks.json";
 import styles from "./Gemini.module.css";
 
 const diagrams = {
+  routing: { src: "/media/sharded-raft-kv/request-flow.svg", zoom: 1.06 },
   request: { src: "/media/gemini-lite/request-flow.svg", zoom: 1.14 },
   versions: { src: "/media/component-library/version-flow.svg", zoom: 1.1 },
   writes: { src: "/media/sharded-raft-kv/write-flow.svg", zoom: 1.1 },
