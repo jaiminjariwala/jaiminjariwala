@@ -30,3 +30,7 @@ dist-ssr
 *.sw?
 .vercel
 .env*.local
+
+# Local Raft walkthrough PDF
+/output/pdf/Oracle-Raft-walkthrough.pdf
+/v3/public/media/sharded-raft-kv/oracle-guide.pdf
