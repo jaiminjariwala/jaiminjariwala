@@ -45,8 +45,8 @@
 <!-- commit-activity:start -->
 <br />
 <div align="center">
-  <a href="profile/assets/most-used-languages.svg?v=399572922d6c#gh-light-mode-only"><img src="profile/assets/most-used-languages.svg?v=399572922d6c#gh-light-mode-only" width="560" alt="Languages by lines of code in owned public repositories, excluding dependencies and generated files" /></a>
-  <a href="profile/assets/most-used-languages-dark.svg?v=18c12accf653#gh-dark-mode-only"><img src="profile/assets/most-used-languages-dark.svg?v=18c12accf653#gh-dark-mode-only" width="560" alt="Languages by lines of code in owned public repositories, excluding dependencies and generated files" /></a>
+  <a href="https://raw.githubusercontent.com/jaiminjariwala/jaiminjariwala/495b1e6f3b9785b48a85fcc583fa862539293d8c/profile/assets/most-used-languages.svg#gh-light-mode-only"><img src="https://raw.githubusercontent.com/jaiminjariwala/jaiminjariwala/495b1e6f3b9785b48a85fcc583fa862539293d8c/profile/assets/most-used-languages.svg#gh-light-mode-only" width="560" alt="Languages by lines of code in owned public repositories, excluding dependencies and generated files" /></a>
+  <a href="https://raw.githubusercontent.com/jaiminjariwala/jaiminjariwala/495b1e6f3b9785b48a85fcc583fa862539293d8c/profile/assets/most-used-languages-dark.svg#gh-dark-mode-only"><img src="https://raw.githubusercontent.com/jaiminjariwala/jaiminjariwala/495b1e6f3b9785b48a85fcc583fa862539293d8c/profile/assets/most-used-languages-dark.svg#gh-dark-mode-only" width="560" alt="Languages by lines of code in owned public repositories, excluding dependencies and generated files" /></a>
 </div>
 <!-- commit-activity:end -->
 

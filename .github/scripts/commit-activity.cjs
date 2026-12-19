@@ -1,17 +1,18 @@
 const fs = require('node:fs/promises');
 const assert = require('node:assert/strict');
 const charts = require('./profile-charts.cjs');
-const {createHash}=require('node:crypto');
 const {spawnSync}=require('node:child_process');
 const repo = 'jaiminjariwala/jaiminjariwala';
 const username = 'jaiminjariwala';
 // Keep the existing markers so scheduled writes preserve the guestbook.
 const marker = /<!-- commit-activity:start -->[\s\S]*?<!-- commit-activity:end -->/;
-function readmeBlock(assets) {
-  const images=Object.entries(assets).map(([path,content])=>{
-    const version=createHash('sha256').update(content).digest('hex').slice(0,12);
+function readmeBlock(assets, revision) {
+  // GitHub drops query strings when redirecting relative images to raw files.
+  // Pin published images to their commit and keep local previews relative.
+  const base = revision ? `https://raw.githubusercontent.com/${repo}/${revision}/` : '';
+  const images=Object.keys(assets).map(path=>{
     const mode=path.endsWith('-dark.svg')?'dark':'light';
-    const src=`${path}?v=${version}#gh-${mode}-mode-only`;
+    const src=`${base}${path}#gh-${mode}-mode-only`;
     return `  <a href="${src}"><img src="${src}" width="560" alt="Languages by lines of code in owned public repositories, excluding dependencies and generated files" /></a>`;
   });
   return `<!-- commit-activity:start -->\n<br />\n<div align="center">\n${images.join('\n')}\n</div>\n<!-- commit-activity:end -->`;
@@ -69,15 +70,23 @@ async function main() {
   const {totals}=JSON.parse(counted.stdout);
   console.log('Source lines:',JSON.stringify(totals));
   const assets={'profile/assets/most-used-languages.svg':charts.languages(totals),'profile/assets/most-used-languages-dark.svg':charts.languages(totals,'dark')};
-  const block=readmeBlock(assets);
   if(process.argv.includes('--publish')) {
+    let revision;
     for(const [path,content] of Object.entries(assets)) {
       let previous;
       try {previous=await api(`repos/${repo}/contents/${path}?ref=main`);} catch(e) {if(!e.message.includes('404'))throw e;}
       const encoded=Buffer.from(content).toString('base64');
       if(previous?.content.replace(/\s/g,'')===encoded)continue;
-      await api(`repos/${repo}/contents/${path}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Update profile statistics chart',content:encoded,sha:previous?.sha,branch:'main'})});
+      const {commit}=await api(`repos/${repo}/contents/${path}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Update profile statistics chart',content:encoded,sha:previous?.sha,branch:'main'})});
+      revision = commit.sha;
     }
+    // The last asset commit contains both themes. Recover it on a no-change
+    // run as well, in case a previous run stopped before updating the README.
+    if (!revision) {
+      const [latest] = await api(`repos/${repo}/commits?sha=main&path=profile/assets&per_page=1`);
+      revision = latest.sha;
+    }
+    const block = readmeBlock(assets, revision);
     // Read the newest README after fetching stats, preserving guestbook changes.
     const file=await api(`repos/${repo}/contents/README.md?ref=main`);
     const readme=Buffer.from(file.content,'base64').toString('utf8');
@@ -88,7 +97,7 @@ async function main() {
     for(const [path,content] of Object.entries(assets)) await fs.writeFile(path,content);
     const readme=await fs.readFile('README.md','utf8');
     if(!marker.test(readme)) throw Error('Missing profile statistics markers');
-    await fs.writeFile('README.md',readme.replace(marker,()=>block));
+    await fs.writeFile('README.md',readme.replace(marker,()=>readmeBlock(assets)));
   }
 }
 module.exports={readmeBlock};
@@ -105,8 +114,13 @@ if(require.main===module&&process.argv.includes('--test')) {
     assert.deepEqual(fills(/<rect clip-path=[^>]* fill="([^"]+)"/g), expected);
     assert.deepEqual(fills(/<circle [^>]* fill="([^"]+)"/g), expected);
   }
-  const block=readmeBlock({'profile/assets/most-used-languages.svg':'light','profile/assets/most-used-languages-dark.svg':'dark'});
-  assert.ok(block.includes('#gh-light-mode-only'));assert.ok(block.includes('#gh-dark-mode-only'));
+  const assets={'profile/assets/most-used-languages.svg':'light','profile/assets/most-used-languages-dark.svg':'dark'};
+  const revision='a'.repeat(40);
+  const block=readmeBlock(assets,revision);
+  const base=`https://raw.githubusercontent.com/${repo}/${revision}/profile/assets/`;
+  assert.ok(block.includes(`src="${base}most-used-languages.svg#gh-light-mode-only"`));
+  assert.ok(block.includes(`src="${base}most-used-languages-dark.svg#gh-dark-mode-only"`));
+  assert.ok(readmeBlock(assets).includes('src="profile/assets/most-used-languages.svg#gh-light-mode-only"'));
   assert.ok(!block.includes('commit-activity.svg'));
   console.log('Profile language chart tests passed');
 } else if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1;});
