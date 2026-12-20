@@ -1,10 +1,10 @@
-import Image from "next/image";
 import type { PortfolioProject } from "@/portfolioProjects";
 import { HeadingCurve } from "../HeadingCurve";
 import { Highlight } from "../Highlight";
 import { ArticleGuide } from "./ArticleGuide";
 import { FlowDiagram } from "./FlowDiagram";
 import { RaftCluster } from "./RaftCluster";
+import { RaftImage } from "./RaftImage";
 import { ScreenshotWalkthrough } from "./ScreenshotWalkthrough";
 import { VisitorResults } from "./VisitorResults";
 import dockerScreens from "./docker-steps.json";
@@ -28,8 +28,8 @@ function Figure({ file, width = 1280, height, alt, caption, screenshot }: {
   return (
     <figure className={guide.figure}>
       <a className={styles.workflow} href={src} target="_blank" rel="noopener">
-        <Image unoptimized priority={file === "system-architecture.svg"} className={screenshot ? guide.screenshot : undefined}
-          src={src} width={width} height={height} alt={alt} />
+        <RaftImage priority={file === "system-architecture.svg"} className={screenshot ? guide.screenshot : undefined}
+          file={file} width={width} height={height} alt={alt} />
       </a>
       <figcaption>
         <span>{caption}</span>
