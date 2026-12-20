@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { type Touch, useRef, useState } from "react";
+import { RaftImage, preloadSlide } from "./RaftImage";
 import styles from "./RaftGuide.module.css";
 
 type Step = { file: string; group: string; title: string; caption: string };
@@ -14,8 +14,8 @@ export function ScreenshotWalkthrough({ subject, folder, steps }: {
   const visible = ready ? index : previous;
   const { title, caption } = steps[visible];
   const oracle = folder === "oracle";
-  const source = (i: number) => `/media/sharded-raft-kv/${folder}/${steps[i].file}.${oracle ? "jpg" : "svg"}`;
-  const src = source(visible);
+  const file = (i: number) => `${folder}/${steps[i].file}.${oracle ? "jpg" : "svg"}`;
+  const src = "/media/sharded-raft-kv/" + file(visible);
   const topics = steps.flatMap(({ group }, i) => group === steps[i - 1]?.group ? [] : [{ group, start: i }]);
 
   function goTo(next: number) {
@@ -49,10 +49,13 @@ export function ScreenshotWalkthrough({ subject, folder, steps }: {
           goTo(index + (dx < 0 ? 1 : -1));
         }}>
         {(previous === index ? [index] : [previous, index]).map(i => (
-          <Image key={i} unoptimized width={oracle ? 1407 : 3378} height={oracle ? 989 : 2036}
-            src={source(i)} alt={i === visible ? subject + " · " + title : ""}
+          <RaftImage key={i} width={oracle ? 1407 : 3378} height={oracle ? 989 : 2036}
+            file={file(i)} alt={i === visible ? subject + " · " + title : ""}
             data-pending={i === index && !ready || undefined}
-            onLoad={() => setSlide(s => s.index === i && !s.ready ? { ...s, ready: true } : s)}
+            onLoad={() => {
+              setSlide(s => s.index === i && !s.ready ? { ...s, ready: true } : s);
+              if (i === index && i + 1 < steps.length) preloadSlide(file(i + 1));
+            }}
             onError={() => setSlide(s => s.index === i ? { ...s, index: s.previous, ready: true } : s)} />
         ))}
       </a>
