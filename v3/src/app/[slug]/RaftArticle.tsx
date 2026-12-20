@@ -1,10 +1,11 @@
 import type { PortfolioProject } from "@/portfolioProjects";
 import { HeadingCurve } from "../HeadingCurve";
 import { Highlight } from "../Highlight";
+import { diagrams, splitDiagram } from "../raft-layers/diagrams";
 import { ArticleGuide } from "./ArticleGuide";
 import { FlowDiagram } from "./FlowDiagram";
 import { RaftCluster } from "./RaftCluster";
-import { RaftImage } from "./RaftImage";
+import { RaftDiagram, RaftImage } from "./RaftImage";
 import { ScreenshotWalkthrough } from "./ScreenshotWalkthrough";
 import { VisitorResults } from "./VisitorResults";
 import dockerScreens from "./docker-steps.json";
@@ -28,8 +29,11 @@ function Figure({ file, width = 1280, height, alt, caption, screenshot }: {
   return (
     <figure className={guide.figure}>
       <a className={styles.workflow} href={src} target="_blank" rel="noopener">
-        <RaftImage priority={file === "system-architecture.svg"} className={screenshot ? guide.screenshot : undefined}
-          file={file} width={width} height={height} alt={alt} />
+        {diagrams.includes(file)
+          ? <RaftDiagram file={file} width={width} height={height} alt={alt}
+              priority={file === "system-architecture.svg"} parts={splitDiagram(file).parts} />
+          : <RaftImage className={screenshot ? guide.screenshot : undefined}
+              file={file} width={width} height={height} alt={alt} />}
       </a>
       <figcaption>
         <span>{caption}</span>
