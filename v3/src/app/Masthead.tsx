@@ -43,7 +43,7 @@ export function HomeIndex({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function Masthead() {
+export function Masthead({ showBio = true }: { showBio?: boolean }) {
   const [portrait, setPortrait] = useState(
     "https://res.cloudinary.com/deodbdaxc/image/upload/w_108,q_auto/jaimin-portrait_sy2fbc.webp"
   );
@@ -81,8 +81,12 @@ export function Masthead() {
         </span>
         <div className="intro">
           <p className="detail">Software Engineer</p>
-          <p>I’m interested in how the way we interact with computers will change as they become more capable. Lately, I’ve been thinking about what it would feel like to have an interface take shape as we speak, and evolve as we change our minds.</p>
-          <p>I enjoy working across the stack, from the smallest details of an interaction to the distributed systems underneath.</p>
+          {showBio && (
+            <>
+              <p>I’m interested in how the way we interact with computers will change as they become more capable. Lately, I’ve been thinking about what it would feel like to have an interface take shape as we speak, and evolve as we change our minds.</p>
+              <p>I enjoy working across the stack, from the smallest details of an interaction to the distributed systems underneath.</p>
+            </>
+          )}
         </div>
       </header>
     </>

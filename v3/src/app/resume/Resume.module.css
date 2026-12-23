@@ -1,0 +1,62 @@
+.resume {
+  max-width: 850px;
+  width: 100%;
+}
+.resume > :global(.portrait), .resume > :global(.masthead), .actions {
+  margin-inline: max(24px, (100% - var(--width)) / 2);
+}
+.resume > :global(.masthead) { margin-bottom: 12px }
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--paper);
+}
+.actions a, .actions button {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+}
+.back { margin-right: auto; gap: 4px; margin-left: -3px }
+.actions button {
+  border: 0;
+  background: none;
+  color: #626262;
+  justify-content: center;
+  width: 44px;
+  cursor: pointer;
+}
+.actions button:hover { color: var(--ink) }
+.viewport {
+  overflow-x: auto;
+  padding: 12px 0 24px;
+}
+.paper {
+  width: min(var(--width), 100% - 48px);
+  margin: auto;
+  aspect-ratio: 612 / 792;
+  border-radius: 4px;
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #00000014, 0 4px 16px #00000008;
+}
+.viewport[data-zoomed="true"] .paper { width: 100%; min-width: 760px }
+.page { position: relative; height: 100%; letter-spacing: normal }
+.page p, .paper noscript { display: block; padding: 24px; text-align: center }
+.document {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  transform-origin: top left;
+  transform: scale(var(--scale, 0));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .document canvas { animation: reveal 260ms ease-out }
+  .back svg { transition: transform .18s ease }
+  .back:hover svg { transform: translateX(-2px) }
+}
+@keyframes reveal { from { opacity: 0 } }
