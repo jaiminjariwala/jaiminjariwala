@@ -15,7 +15,7 @@ export const experienceRoles: ExperienceRole[] = [
     section: "experience",
     company: "Logicwind",
     role: "AI/ML Intern",
-    date: "May – Dec 2024",
+    date: "May – Nov 2024",
     location: "Surat, Gujarat, India",
     summary: "Built handwriting and road-scene models in PyTorch and reduced inference latency by 20%.",
     details: [
