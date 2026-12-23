@@ -243,9 +243,7 @@ a:is(:hover, :focus-visible) .detail, a.detail:is(:hover, :focus-visible) { colo
   .article { --header-top: 32px }
   .project .home { position: static; color: var(--ink); margin-bottom: 33px }
   .project::before { height: 60px }
-  .project .home::before { content: none }
   .home { display: block; position: static; margin-bottom: 40px; color: var(--muted) }
-  .home::before { content: "← " }
 }
 @media (max-width: 500px) {
   .article:not(.project) header { flex-direction: column; gap: 2px }
