@@ -46,7 +46,7 @@ const groups: { label: string; entries: Entry[] }[] = [
       { name: "GitHub", detail: "@jaiminjariwala", href: "https://github.com/jaiminjariwala" },
       { name: "LinkedIn", detail: "Jaimin Jariwala", href: "https://www.linkedin.com/in/jaiminjariwala/" },
       { name: "Email", detail: "jaiminjariwala5@icloud.com", href: "mailto:jaiminjariwala5@icloud.com" },
-      { name: "Résumé", detail: "PDF", href: "/JAIMIN_RESUME.pdf" },
+      { name: "Résumé", detail: "PDF", href: "/resume" },
       { name: "Travel", detail: "my photo albums", href: "/travel" },
     ],
   },

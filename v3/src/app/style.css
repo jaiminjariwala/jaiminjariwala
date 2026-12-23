@@ -80,6 +80,8 @@ main > .portrait { display: block; border-radius: 50%; margin-bottom: 16px }
 .meta, time { font-variant-numeric: tabular-nums; white-space: nowrap }
 .detail { transition: color .14s ease }
 a:is(:hover, :focus-visible) .detail, a.detail:is(:hover, :focus-visible) { color: var(--ink) }
+#elsewhere a[href="/resume"] .detail { display: inline; color: var(--muted) }
+#elsewhere a[href="/resume"] .comma { display: inline }
 .child { margin-left: 16px; position: relative }
 .child::before {
   content: ""; position: absolute; top: 4px; left: -9px;
