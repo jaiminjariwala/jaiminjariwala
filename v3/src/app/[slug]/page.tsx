@@ -35,7 +35,7 @@ export default async function Article({ params }: Props) {
 
   return (
     <main id="top" className={useProjectLayout ? "article project" : "article"}>
-      {useProjectLayout ? <ProjectHome /> : <Link href="/" className="home"><span className="inkLine">Jaimin Jariwala</span></Link>}
+      {useProjectLayout ? <ProjectHome /> : <Link href="/" className="home">Jaimin Jariwala</Link>}
       <article>
         <header className="title">
           <h1>{slug === "gemini-lite" ? <GeminiTitle /> : article.title}</h1>
