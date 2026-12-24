@@ -45,8 +45,8 @@
 <!-- commit-activity:start -->
 <br />
 <div align="center">
-  <a href="https://raw.githubusercontent.com/jaiminjariwala/jaiminjariwala/79bc266592f7305f30e45dc13ec396bb83a271b7/profile/assets/most-used-languages.svg#gh-light-mode-only"><img src="https://raw.githubusercontent.com/jaiminjariwala/jaiminjariwala/79bc266592f7305f30e45dc13ec396bb83a271b7/profile/assets/most-used-languages.svg#gh-light-mode-only" width="560" alt="Languages by lines of code in owned public repositories, excluding dependencies and generated files" /></a>
-  <a href="https://raw.githubusercontent.com/jaiminjariwala/jaiminjariwala/79bc266592f7305f30e45dc13ec396bb83a271b7/profile/assets/most-used-languages-dark.svg#gh-dark-mode-only"><img src="https://raw.githubusercontent.com/jaiminjariwala/jaiminjariwala/79bc266592f7305f30e45dc13ec396bb83a271b7/profile/assets/most-used-languages-dark.svg#gh-dark-mode-only" width="560" alt="Languages by lines of code in owned public repositories, excluding dependencies and generated files" /></a>
+  <a href="https://raw.githubusercontent.com/jaiminjariwala/jaiminjariwala/b98ea658556221591f43c2ecf838939c5a9c2b9c/profile/assets/most-used-languages.svg#gh-light-mode-only"><img src="https://raw.githubusercontent.com/jaiminjariwala/jaiminjariwala/b98ea658556221591f43c2ecf838939c5a9c2b9c/profile/assets/most-used-languages.svg#gh-light-mode-only" width="560" alt="Languages by lines of code in owned public repositories, excluding dependencies and generated files" /></a>
+  <a href="https://raw.githubusercontent.com/jaiminjariwala/jaiminjariwala/b98ea658556221591f43c2ecf838939c5a9c2b9c/profile/assets/most-used-languages-dark.svg#gh-dark-mode-only"><img src="https://raw.githubusercontent.com/jaiminjariwala/jaiminjariwala/b98ea658556221591f43c2ecf838939c5a9c2b9c/profile/assets/most-used-languages-dark.svg#gh-dark-mode-only" width="560" alt="Languages by lines of code in owned public repositories, excluding dependencies and generated files" /></a>
 </div>
 <!-- commit-activity:end -->
 
